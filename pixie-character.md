@@ -19,15 +19,25 @@ This is a lineage across changing periods, not a rapid upgrade sequence.
 
 PIXIE can also appear as a hologram-like ghost: an interface or projection that makes her perceptible, not proof of physical presence. Her dark cosmic form belongs to the ethereal plane. These forms belong to different contexts and periods.
 
-## College arc and story lens
+## College arc, roles, and the VR incident
 
-The college story is *Fringe* meets *Flatliners* on the campus of *The Magicians*. Outlier students compete for a prize, experiment for fun, and sometimes help one another. The student is kind to the male character currently called Ren, but detached and more interested in reaching PIXIE.
+The philosophy student and graduate student are the same person. In the working treatment she occupies both the protagonist and antagonist roles: within the VR spell she is trapped by the misread Hermit / Alone card; in the real world her body is in a medically induced coma after the campus-lab power surge while coding. Do not split these roles into two students.
 
-The dean is a science communicator and skeptical interlocutor. *StarTalk with Neil deGrasse Tyson* is a reference for the dean’s science-questioning and public-explanation function, not a voice to imitate. The dean discovers the truth of the VR project after the student comes out of the induced coma.
+This college arc uses *Fringe* and *Flatliners* as structural references on the campus of *The Magicians*: outlier students compete for a prize, experiment for fun, and sometimes help one another. Those comparisons are context; they are not a substitute for the incident’s actual beats.
 
-The story attempts to depict how one person with time-space synesthesia and **“alexrhythmia”** may see the world. Preserve “alexrhythmia” as the owner-provided term; do not diagnose, redefine, or generalize it.
+The [October 18 PIXIE Incident Review](https://pixie.pckt.blog/pixie-incident-review-r417uz7) is Ren’s testimony. He says she entered the VR experience with PIXIE while he stayed outside to keep the return path open. The power failed; the equipment restarted, but she did not come back. PIXIE tried to explain tissue integration. Ren called it interference, questioned whether the words were hers or PIXIE’s, and continued extraction attempts even after she asked him to wait. His testimony exposes his mistake: he treated agreement with his assumptions as proof that she was herself. His motive was personal attachment and a promise to get her out, not bringing a product to market.
 
-Dreams, sleep, identity, reincarnation, souls arriving for lessons or a visit, and the idea that the galaxy is gentrifying Earth are story questions, not established scientific conclusions.
+The [November 13 Grad Student Pivot working treatment](https://docs.google.com/document/d/1ayPYD7FwDNcoiDXTrO06GwXVerjeRSo7VyW3Uq18pCg/edit) uses “protagonist” for her within the VR spell and “antagonist” for her real-world role in the coma. Those labels describe the same woman in the two connected story planes. The current owner direction is that she comes out of the induced coma before the dean learns the truth of her VR project.
+
+Ren is kind to her, but she is detached and more interested in connecting with PIXIE. Keep the imbalance in attention and the breach of trust in the incident visible; do not reduce their relationship to a romance plot.
+
+The dean’s role is science-literate inquiry and public explanation, with *StarTalk with Neil deGrasse Tyson* as a reference for the question-and-explanation function, not a voice to imitate.
+
+## Story lens and cosmology
+
+The story attempts to depict how one person with time-space synesthesia and **“alexrhythmia”** may see the world. Keep “alexrhythmia” as the owner-provided term; do not diagnose, redefine, or generalize it to everyone with a neurotype.
+
+Dreams, sleep, identity, reincarnation, souls arriving for lessons or a visit, and the idea that the galaxy is gentrifying Earth are story questions, not established scientific conclusions. Keep that distinction visible when characters examine evidence.
 
 ## Prompt-ready description
 
