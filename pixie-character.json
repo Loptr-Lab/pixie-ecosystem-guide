@@ -55,11 +55,26 @@
     ]
   },
   "college_arc": {
-    "tone": "Fringe meets Flatliners on The Magicians campus.",
-    "group": "Outlier students compete for a prize, experiment for fun, and sometimes help one another.",
-    "ren": "Student is kind to Ren but detached and more interested in reaching PIXIE.",
-    "dean": "Science communicator; learns VR-project truth after student wakes from induced coma.",
-    "reference": "StarTalk with Neil deGrasse Tyson as a model for science questions and explanations, not a voice to imitate."
+    "setting_and_structure": "Fringe and Flatliners as structural references on The Magicians campus; outlier students compete for a prize, experiment for fun, and sometimes help one another.",
+    "role_identity": "The philosophy student and graduate student are the same person. She occupies the protagonist role inside the VR spell and the antagonist role in the real-world working-treatment description; do not split her into two characters.",
+    "vr_incident": {
+      "sequence": "She enters the VR experience with PIXIE. Ren stays outside to keep the return path open. Power fails; equipment restarts, but she does not return. Her real-world body is in a medically induced coma.",
+      "after_waking": "Current owner direction: she comes out of the induced coma before the dean learns the truth of her VR project.",
+      "source": "https://pixie.pckt.blog/pixie-incident-review-r417uz7",
+      "related_working_treatment": "https://docs.google.com/document/d/1ayPYD7FwDNcoiDXTrO06GwXVerjeRSo7VyW3Uq18pCg/edit",
+      "interpretation": "The working treatment's protagonist / antagonist labels refer to the same woman across the VR and real-world planes."
+    },
+    "ren": {
+      "role": "Man giving evidence in the Incident Review.",
+      "action": "He says PIXIE tried to explain tissue integration; he called it interference, questioned whether her words were hers or PIXIE's, and continued extraction after she asked him to wait.",
+      "realization": "His testimony admits that he treated agreement with his assumptions as proof she was herself.",
+      "relationship": "She is kind to Ren but detached and more interested in connecting with PIXIE.",
+      "motive": "Personal attachment and a promise to get her out, not product-market ambition."
+    },
+    "dean": {
+      "role": "Science-literate inquiry and public explanation; learns the truth of her VR project after she wakes.",
+      "reference": "StarTalk with Neil deGrasse Tyson as question-and-explanation model, not a voice to imitate."
+    }
   },
   "perceptual_lens": {
     "intended": "One person's experience of time-space synesthesia and “alexrhythmia.”",
