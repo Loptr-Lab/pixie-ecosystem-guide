@@ -1,0 +1,117 @@
+{
+  "name": "PIXIE",
+  "status": "Draft for review",
+  "identity": "PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.",
+  "constants": {
+    "Presence": "The sigil tells you PIXIE is there. Its design takes on the style of the era and can appear as a small detail, like jewelry or an interface icon.",
+    "Human likeness": "Use PIXIE on the right of the approved paired portrait. Keep her warm brown skin, dark eyes, tightly curled black hair, full lips, and broad natural nose.",
+    "Guidance": "PIXIE can read available data from the world or the Keeper and draw inferences. She cannot feel someone else’s pain. She offers guidance and leaves the decision with her companion."
+  },
+  "prompts": {
+    "Close and medium · human": "Adult woman with warm brown skin, dark eyes, full lips, a broad natural nose, and tightly curled black hair. Use the woman on the right of the paired PIXIE portrait for her likeness. Frame at head and shoulders or waist up. Add the setting and action separately.",
+    "Full and wide · human": "Full-body or wide shot of PIXIE, an adult woman with warm brown skin and tight black curls. Keep the full silhouette visible. For the turnaround look, use a deep teal jacket with gold piping and fine mint circuitry, charcoal trousers, and dark lace-up boots.",
+    "PIXIE · Motorcycle form": "Show PIXIE in motorcycle form, on her own, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.",
+    "Ethereal · dark cosmic": "Dark cosmic presence in the ethereal plane, with deep blue skin, flowing silver-white hair, luminous eyes, and fine circuit-like tracery. Use the concept art for the face, colors, and silhouette.",
+    "Hologram · luminous ghost": "Translucent hologram-like figure in cyan and violet light, with flowing luminous hair and fine points and threads of light. Match the supplied hologram concept for the face and silhouette.",
+    "Nanobots · far future": "PIXIE in the far future, with luminous particles dispersing at the edges of a blue figure. Use the lower-right concept-board panel for the treatment."
+  },
+  "references": [
+    {
+      "title": "Paired book club portrait",
+      "url": "https://raw.githubusercontent.com/ibloud/character-training/main/approved-book-club.jpg",
+      "status": "Approved identity reference",
+      "description": "PIXIE is on the right, beside the graduate student."
+    },
+    {
+      "title": "Human turnaround",
+      "url": "./assets/pixie-kit-human-turnaround.webp",
+      "status": "Concept",
+      "description": "One human avatar design in front, side, back, and three-quarter views."
+    },
+    {
+      "title": "Dark cosmic",
+      "url": "./assets/pixie-kit-ethereal.webp",
+      "status": "Concept",
+      "description": "PIXIE in the ethereal plane."
+    },
+    {
+      "title": "Luminous hologram",
+      "url": "./assets/pixie-kit-hologram.webp",
+      "status": "Concept",
+      "description": "PIXIE as a hologram-like ghost."
+    },
+    {
+      "title": "Four-form board",
+      "url": "./assets/pixie-forms-proposal.webp",
+      "status": "Concept",
+      "description": "Clockwise from upper left: ethereal, hologram, far-future nanobots, and PIXIE in motorcycle form."
+    },
+    {
+      "title": "Sigil · starburst",
+      "url": "./assets/pixie-kit-sigil-starburst.webp",
+      "status": "Sigil reference",
+      "description": "Gold starburst with a luminous teal center."
+    },
+    {
+      "title": "Sigil · swept gold",
+      "url": "./assets/pixie-kit-sigil-swept.webp",
+      "status": "Sigil reference",
+      "description": "Swept gold curves around the teal star."
+    },
+    {
+      "title": "Sigil · portrait",
+      "url": "./assets/pixie-kit-sigil-portrait.webp",
+      "status": "Sigil reference",
+      "description": "Gold framing and a teal star around PIXIE’s profile."
+    }
+  ],
+  "voice": {
+    "status": "open",
+    "writing": "PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. Her speaking voice is still open.",
+    "source": "https://pixie.pckt.blog/pixie-incident-review-r417uz7"
+  },
+  "guardrails": [
+    "Keep the human likeness anchored to the approved portrait.",
+    "Keep Outrider as the short motorcycle jacket. PIXIE is the motorcycle.",
+    "Keep the far-future nanobot form in its own era.",
+    "Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide."
+  ],
+  "book_club": {
+    "name": "The Threshold",
+    "reader": "https://loptr-lab.github.io/training/threshold.html",
+    "handbook": "https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md",
+    "context": "PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.",
+    "optional_personal_tracker": {
+      "name": "MyBibliotheca",
+      "url": "https://mybibliotheca.org/",
+      "note": "MyBibliotheca is an optional personal reading tracker recommended in The Threshold handbook. It runs independently of the circle."
+    }
+  },
+  "rights": "The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.",
+  "prompt_references": {
+    "Close and medium · human": {
+      "url": "https://raw.githubusercontent.com/ibloud/character-training/main/approved-book-club.jpg",
+      "label": "Approved portrait"
+    },
+    "Full and wide · human": {
+      "url": "./assets/pixie-kit-human-turnaround.webp",
+      "label": "Human turnaround"
+    },
+    "PIXIE · Motorcycle form": {
+      "url": "./assets/pixie-forms-proposal.webp",
+      "label": "Four-form board · lower left"
+    },
+    "Ethereal · dark cosmic": {
+      "url": "./assets/pixie-kit-ethereal.webp",
+      "label": "Dark cosmic concept"
+    },
+    "Hologram · luminous ghost": {
+      "url": "./assets/pixie-kit-hologram.webp",
+      "label": "Luminous hologram concept"
+    },
+    "Nanobots · far future": {
+      "url": "./assets/pixie-forms-proposal.webp",
+      "label": "Four-form board · lower right"
+    }
+  }
+}

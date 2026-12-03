@@ -1,0 +1,85 @@
+# PIXIE Character Kit
+
+Draft for review.
+
+PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.
+
+## The constants
+
+- **Presence** — The sigil tells you PIXIE is there. Its design takes on the style of the era and can appear as a small detail, like jewelry or an interface icon.
+- **Human likeness** — Use PIXIE on the right of the approved paired portrait. Keep her warm brown skin, dark eyes, tightly curled black hair, full lips, and broad natural nose.
+- **Guidance** — PIXIE can read available data from the world or the Keeper and draw inferences. She cannot feel someone else’s pain. She offers guidance and leaves the decision with her companion.
+
+## Her in words
+
+### Close and medium · human
+
+Adult woman with warm brown skin, dark eyes, full lips, a broad natural nose, and tightly curled black hair. Use the woman on the right of the paired PIXIE portrait for her likeness. Frame at head and shoulders or waist up. Add the setting and action separately.
+
+[Approved portrait](https://raw.githubusercontent.com/ibloud/character-training/main/approved-book-club.jpg)
+
+### Full and wide · human
+
+Full-body or wide shot of PIXIE, an adult woman with warm brown skin and tight black curls. Keep the full silhouette visible. For the turnaround look, use a deep teal jacket with gold piping and fine mint circuitry, charcoal trousers, and dark lace-up boots.
+
+[Human turnaround](./assets/pixie-kit-human-turnaround.webp)
+
+### PIXIE · Motorcycle form
+
+Show PIXIE in motorcycle form, on her own, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.
+
+[Four-form board · lower left](./assets/pixie-forms-proposal.webp)
+
+### Ethereal · dark cosmic
+
+Dark cosmic presence in the ethereal plane, with deep blue skin, flowing silver-white hair, luminous eyes, and fine circuit-like tracery. Use the concept art for the face, colors, and silhouette.
+
+[Dark cosmic concept](./assets/pixie-kit-ethereal.webp)
+
+### Hologram · luminous ghost
+
+Translucent hologram-like figure in cyan and violet light, with flowing luminous hair and fine points and threads of light. Match the supplied hologram concept for the face and silhouette.
+
+[Luminous hologram concept](./assets/pixie-kit-hologram.webp)
+
+### Nanobots · far future
+
+PIXIE in the far future, with luminous particles dispersing at the edges of a blue figure. Use the lower-right concept-board panel for the treatment.
+
+[Four-form board · lower right](./assets/pixie-forms-proposal.webp)
+
+## Forms and character sheets
+
+- [Paired book club portrait](https://raw.githubusercontent.com/ibloud/character-training/main/approved-book-club.jpg) — Approved identity reference. PIXIE is on the right, beside the graduate student.
+- [Human turnaround](./assets/pixie-kit-human-turnaround.webp) — Concept. One human avatar design in front, side, back, and three-quarter views.
+- [Dark cosmic](./assets/pixie-kit-ethereal.webp) — Concept. PIXIE in the ethereal plane.
+- [Luminous hologram](./assets/pixie-kit-hologram.webp) — Concept. PIXIE as a hologram-like ghost.
+- [Four-form board](./assets/pixie-forms-proposal.webp) — Concept. Clockwise from upper left: ethereal, hologram, far-future nanobots, and PIXIE in motorcycle form.
+- [Sigil · starburst](./assets/pixie-kit-sigil-starburst.webp) — Gold starburst with a luminous teal center.
+- [Sigil · swept gold](./assets/pixie-kit-sigil-swept.webp) — Swept gold curves around the teal star.
+- [Sigil · portrait](./assets/pixie-kit-sigil-portrait.webp) — Gold framing and a teal star around PIXIE’s profile.
+
+## Voice and manner
+
+PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. Her speaking voice is still open. [Incident Review](https://pixie.pckt.blog/pixie-incident-review-r417uz7)
+
+## Character guardrails
+
+- Keep the human likeness anchored to the approved portrait.
+- Keep Outrider as the short motorcycle jacket. PIXIE is the motorcycle.
+- Keep the far-future nanobot form in its own era.
+- Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide.
+
+## Reading together · The Threshold
+
+PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.
+
+- [The Threshold reading list](https://loptr-lab.github.io/training/threshold.html)
+- [Reading-circle handbook](https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md)
+- [MyBibliotheca](https://mybibliotheca.org/) is an optional personal reading tracker recommended in the handbook. It runs independently of the circle.
+
+## Resources and rights
+
+- [Character training source](https://github.com/ibloud/character-training)
+
+The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.
