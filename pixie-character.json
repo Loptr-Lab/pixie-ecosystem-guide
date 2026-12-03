@@ -95,6 +95,16 @@
     "Keep the far-future nanobot form in its own era.",
     "Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide."
   ],
-  "book_club": "https://mybibliotheca.org/",
+  "book_club": {
+    "name": "The Threshold",
+    "reader": "https://loptr-lab.github.io/training/threshold.html",
+    "handbook": "https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md",
+    "context": "PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.",
+    "optional_personal_tracker": {
+      "name": "MyBibliotheca",
+      "url": "https://mybibliotheca.org/",
+      "note": "MyBibliotheca is an optional personal reading tracker recommended in The Threshold handbook. It runs independently of the circle."
+    }
+  },
   "rights": "The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders."
 }

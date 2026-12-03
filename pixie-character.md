@@ -71,9 +71,16 @@ Recorded voice and casting are open. For writing, let PIXIE describe what she ca
 - Keep the far-future nanobot form in its own era.
 - Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide.
 
+## Reading together · The Threshold
+
+PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.
+
+- [The Threshold reading list](https://loptr-lab.github.io/training/threshold.html)
+- [Reading-circle handbook](https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md)
+- [MyBibliotheca](https://mybibliotheca.org/) is an optional personal reading tracker recommended in the handbook. It runs independently of the circle.
+
 ## Resources and rights
 
 - [Character training source](https://github.com/ibloud/character-training)
-- [MyBibliotheca for book club](https://mybibliotheca.org/)
 
 The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.
