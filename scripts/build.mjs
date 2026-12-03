@@ -50,7 +50,7 @@ for (const file of ["pixie-character.md", "pixie-character.json"]) copyFileSync(
 for (const file of ["manus-routes.json", "logo.svg"]) {
   copyFileSync(path.join(root, file), path.join(output, file));
 }
-for (const file of ["app.js", "data.js"]) {
+for (const file of ["app.js", "data.js", "pixie-kit.js"]) {
   copyFileSync(path.join(root, "src", file), path.join(output, "src", file));
 }
 copyFileSync(path.join(root, "apps", "companion", "app", "globals.css"), path.join(output, "src", "styles.css"));
@@ -68,3 +68,7 @@ copyFileSync(path.join(root, "assets", "pixie-forms-proposal.webp"), path.join(o
 
 // Public specification only; no Companion runtime or release-gate changes.
 for (const file of ["evidence-package.schema.json", "evidence-workflow.md", "evidence-workflow.html"]) copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
+
+for (const file of ["pixie-kit-human-turnaround.webp","pixie-kit-ethereal.webp","pixie-kit-hologram.webp","pixie-kit-sigil-starburst.webp","pixie-kit-sigil-swept.webp","pixie-kit-sigil-portrait.webp"]) {
+  copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
+}
