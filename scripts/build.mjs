@@ -44,6 +44,7 @@ const builtHtml = sourceHtml
   .replace(focusPlaceholder, `<ul class="focus-list" id="focus-list" aria-label="Creative areas in the Loptr Lab ecosystem">${FOCUS_AREAS.map(renderFocusArea).join("")}</ul>`)
   .replace(rolePlaceholder, `<div class="role-grid" id="role-results" aria-label="PIXIE roles across separate projects">${PIXIE_ROLES.map(renderRole).join("")}</div>`);
 writeFileSync(path.join(output, "index.html"), builtHtml);
+copyFileSync(path.join(root, "pixie-character.html"), path.join(output, "pixie-character.html"));
 
 for (const file of ["manus-routes.json", "logo.svg"]) {
   copyFileSync(path.join(root, file), path.join(output, file));
