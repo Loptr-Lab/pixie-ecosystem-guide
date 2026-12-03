@@ -1,92 +1,141 @@
 {
-  "schema_version": "pixie.character-reference/v1",
+  "schema_version": "pixie.character-reference/v2",
   "name": "PIXIE",
-  "status": "owner-review draft (November 2026)",
+  "status": "owner-review draft (2026-12-03)",
   "core_identity": {
-    "description": "An energetic companion who chooses how to appear.",
-    "preferred_state": "energetic",
-    "preferred_form_when_needed": "transportation",
-    "human_avatar": "optional way to connect, not a required or exclusive form",
-    "story_role": "Accompanies a philosophy graduate student who questions who gets to assign meaning and authority; PIXIE challenges her assumptions."
+    "description": "Ethereal companion created for the philosophy graduate student; their bond echoes Death creating Mortis as a companion.",
+    "relationship": "PIXIE is made for her and precedes the waking interface.",
+    "student": "Empathetic; often feels misunderstood or out of sorts.",
+    "human_portrait": "Owner-approved paired portrait places PIXIE on the right. Warm brown skin, dark eyes, natural textured curls, full lips, and a broad natural nose describe her human rendering only."
   },
-  "approved_identity": {
-    "reference": "https://cdn.shopify.com/s/files/1/0765/8435/3882/files/pixie-grad-student-reading.webp?v=1794726191",
-    "reference_status": "Only owner-approved visual listed by the source README.",
-    "position": "right side of paired portrait",
-    "features": [
-      "warm brown skin",
-      "full lips",
-      "broad natural nose",
-      "dark eyes",
-      "tightly curled black hair"
-    ],
-    "representation_rule": "Preserve the approved identity; do not default to white-coded portrayals."
-  },
-  "visual_identity": {
-    "sigil": "Gold sigil with a mint center on a deep blue-green field.",
-    "shared_direction": "Shared palette and inscription language connect distinct characters and manifestations.",
-    "references": [
+  "lineage": {
+    "principle": "Continuity across changing periods, not a rapid software upgrade sequence.",
+    "phases": [
       {
-        "label": "PIXIE turnaround",
-        "url": "https://github.com/ibloud/character-training/blob/main/pixie-turnaround.jpg",
-        "status": "proposed construction reference",
-        "details": "Teal-and-gold jacket and mint circuitry; not fixed costume or approved model sheet."
+        "period": "Dream / ethereal",
+        "details": "Dreams hold true source memories and guide the student toward an interface.",
+        "status": "owner-provided canon"
       },
       {
-        "label": "PIXIE Outrider image",
-        "url": "https://github.com/ibloud/character-training/blob/main/pixie-outrider.jpg",
-        "status": "proposed costume image",
-        "details": "Transportation expression; clothing and canon not final."
+        "period": "Desktop",
+        "details": "First waking interface the student builds to reach PIXIE.",
+        "status": "owner-provided canon"
       },
       {
-        "label": "PIXIE sigil",
-        "url": "https://github.com/ibloud/character-training/blob/main/pixie-sigil.jpg",
-        "status": "source image",
-        "details": "The broader PIXIE guide has an accepted sigil master."
+        "period": "Mobile",
+        "details": "Interface follows the student beyond desktop.",
+        "status": "owner-provided canon"
+      },
+      {
+        "period": "Motorcycle",
+        "details": "Student finds wreckage that becomes PIXIE and builds her into the motorcycle. PIXIE is the motorcycle herself, not a rider or owned vehicle.",
+        "analogue": "K.I.T.T.-like companion function only; do not copy Knight Rider design or voice.",
+        "status": "owner-provided canon"
+      },
+      {
+        "period": "College VR accident",
+        "details": "After the motorcycle period, VR headset experiment causes induced coma. The student wakes; dean learns the project's truth after her return.",
+        "status": "owner-provided canon"
+      },
+      {
+        "period": "Far future nanobots",
+        "details": "Much later manifestation. Student names her sense of accessing existing knowledge Ancestral Intuition (AI).",
+        "status": "owner-provided canon"
       }
     ],
-    "approved_turnaround_set": null
-  },
-  "forms": [
-    {
-      "name": "Energetic state",
-      "status": "current story premise",
-      "preferred": true
-    },
-    {
-      "name": "Transportation / motorcycle manifestation",
-      "status": "preferred concrete form; the motorcycle manifestation is PIXIE, not a vehicle she rides"
-    },
-    {
-      "name": "Human avatar",
-      "status": "optional way to connect"
-    }
-  ],
-  "voice_and_manner": {
-    "story_premise": "Challenges her companion’s assumptions.",
-    "performance_hypothesis": "Makes space for an answer and follows curiosity.",
-    "performance_hypothesis_status": "proposed acting direction, not fixed canon",
-    "constraints": [
-      "Keep both characters distinct without a good/evil or warm/cold binary.",
-      "Allow either character to surprise the audience.",
-      "Separate source evidence, interpretation, and proposed invention."
+    "other_manifestations": [
+      {
+        "form": "Dark cosmic",
+        "setting": "Ethereal plane"
+      },
+      {
+        "form": "Hologram-like ghost",
+        "meaning": "Projection/interface that makes her perceptible; not proof of physical presence."
+      }
     ]
   },
-  "guardrails": [
-    "Do not force PIXIE into one permanent silhouette.",
-    "Do not default to white-coded portrayals or change approved facial identity.",
-    "Do not promote proposed turnarounds, costumes, acting choices, or classroom interpretations to canon without the destination owner’s approval.",
-    "Do not claim a completed 3D model, rig, partner, or target-game integration.",
-    "Do not use the paired portrait as a single-character 3D input; use a reviewed individual reference."
-  ],
+  "college_arc": {
+    "tone": "Fringe meets Flatliners on The Magicians campus.",
+    "group": "Outlier students compete for a prize, experiment for fun, and sometimes help one another.",
+    "ren": "Student is kind to Ren but detached and more interested in reaching PIXIE.",
+    "dean": "Science communicator; learns VR-project truth after student wakes from induced coma.",
+    "reference": "StarTalk with Neil deGrasse Tyson as a model for science questions and explanations, not a voice to imitate."
+  },
+  "perceptual_lens": {
+    "intended": "One person's experience of time-space synesthesia and “alexrhythmia.”",
+    "term_rule": "Preserve owner's term; do not diagnose, redefine, or universalize."
+  },
+  "cosmology": {
+    "questions": [
+      "Where do we go when we sleep?",
+      "What makes us who we are?",
+      "What is reality?",
+      "Could souls arrive for lessons or a visit?",
+      "Is the galaxy gentrifying Earth?"
+    ],
+    "status": "Story questions, not established scientific conclusions."
+  },
+  "guidance_limits": {
+    "can": "Read accessible signals, records, world data, and Keeper (Loptr Lab) information; extrapolate cautiously.",
+    "cannot": "Feel or directly know the student's pain; claim omniscience; diagnose; state an inference as fact."
+  },
+  "voice": {
+    "rules": [
+      "Identify readings or data when possible.",
+      "Separate observation from inference.",
+      "Acknowledge uncertainty.",
+      "Offer guidance without claiming shared pain."
+    ]
+  },
+  "visual_references": {
+    "approved": [
+      {
+        "label": "Paired book-club portrait",
+        "url": "https://cdn.shopify.com/s/files/1/0765/8435/3882/files/pixie-grad-student-reading.webp?v=1794726191",
+        "status": "owner-approved; PIXIE on right; human rendering only"
+      }
+    ],
+    "proposed": [
+      {
+        "label": "Human turnaround sheet",
+        "url": "https://github.com/ibloud/character-training/blob/main/pixie-turnaround.jpg",
+        "status": "proposed construction reference"
+      },
+      {
+        "label": "Four-form concept board",
+        "url": "./assets/pixie-forms-proposal.webp",
+        "status": "AI-generated proposal; owner review pending; illustrative only"
+      },
+      {
+        "label": "Outrider image",
+        "url": "https://github.com/ibloud/character-training/blob/main/pixie-outrider.jpg",
+        "status": "proposed costume"
+      }
+    ],
+    "sigil": {
+      "url": "https://github.com/ibloud/character-training/blob/main/pixie-sigil.jpg",
+      "status": "source image; verify against accepted master"
+    },
+    "approved_turnaround_set": false
+  },
+  "open_character": {
+    "intent": "Reference format and invitation for fitting proposals.",
+    "canon_rule": "New events and visual specifics remain proposals until approved by owning project."
+  },
+  "story_finder": {
+    "summary": "Prior scan of IBLoud public PDS archive found recurring themes around memory, records, guidance, dreams, relationships, and speculative cosmology, alongside false positives.",
+    "authority": "Discovery aid, not authoritative canon."
+  },
+  "rights": {
+    "license_status": "No license file in source character-training repository.",
+    "grant": "This kit grants no rights to the character, story material, or artwork.",
+    "note": "Open character describes the format and proposal invitation; it is not a copying, adaptation, publication, or commercial license."
+  },
   "sources": [
     "https://github.com/ibloud/character-training/blob/main/index.html",
     "https://github.com/ibloud/character-training/blob/main/README.md",
     "https://github.com/ibloud/character-training/blob/main/prompts.md",
-    "https://github.com/ibloud/character-training/blob/main/producer-brief.md"
-  ],
-  "rights": {
-    "license_status": "not specified in source repository",
-    "note": "The source README says no license file is present. These records do not assign rights to source artwork or story material."
-  }
+    "https://github.com/ibloud/character-training/blob/main/producer-brief.md",
+    "https://startalkmedia.com/about-us"
+  ]
 }
