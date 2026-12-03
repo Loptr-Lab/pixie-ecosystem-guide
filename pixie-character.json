@@ -10,7 +10,7 @@
   "prompts": {
     "Close and medium · human": "Adult woman with warm brown skin, dark eyes, full lips, a broad natural nose, and tightly curled black hair. Use the woman on the right of the paired PIXIE portrait for her likeness. Frame at head and shoulders or waist up. Add the setting and action separately.",
     "Full and wide · human": "Full-body or wide shot of PIXIE, an adult woman with warm brown skin and tight black curls. Keep the full silhouette visible. For the turnaround look, use a deep teal jacket with gold piping and fine mint circuitry, charcoal trousers, and dark lace-up boots.",
-    "Motorcycle · riderless": "One riderless motorcycle, PIXIE herself, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.",
+    "PIXIE · Motorcycle form": "Show PIXIE in motorcycle form, on her own, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.",
     "Ethereal · dark cosmic": "Dark cosmic presence in the ethereal plane, with deep blue skin, flowing silver-white hair, luminous eyes, and fine circuit-like tracery. Use the concept art for the face, colors, and silhouette.",
     "Hologram · luminous ghost": "Translucent hologram-like figure in cyan and violet light, with flowing luminous hair and fine points and threads of light. Match the supplied hologram concept for the face and silhouette.",
     "Nanobots · far future": "PIXIE in the far future, with luminous particles dispersing at the edges of a blue figure. Use the lower-right concept-board panel for the treatment."
@@ -44,7 +44,7 @@
       "title": "Four-form board",
       "url": "./assets/pixie-forms-proposal.webp",
       "status": "Concept",
-      "description": "Clockwise from upper left: ethereal, hologram, far-future nanobots, and riderless motorcycle."
+      "description": "Clockwise from upper left: ethereal, hologram, far-future nanobots, and PIXIE in motorcycle form."
     },
     {
       "title": "Sigil · starburst",
@@ -68,9 +68,9 @@
   "motorcycle": {
     "references": [
       {
-        "title": "Riderless concept",
+        "title": "PIXIE · Motorcycle form",
         "url": "./assets/pixie-forms-proposal.webp",
-        "description": "The lower-left panel is a verified riderless motorcycle concept."
+        "description": "The lower-left panel shows PIXIE in motorcycle form."
       }
     ],
     "archive_leads": [
@@ -86,7 +86,7 @@
   },
   "guardrails": [
     "Keep the human likeness anchored to the approved portrait.",
-    "For a riderless form reference, show PIXIE as the entire motorcycle. Outrider is the short motorcycle jacket.",
+    "For a motorcycle design reference, show PIXIE as the entire bike, on her own. Outrider is the short motorcycle jacket.",
     "Keep the far-future nanobot form in its own era.",
     "Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide."
   ],

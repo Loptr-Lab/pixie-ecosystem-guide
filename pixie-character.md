@@ -20,9 +20,9 @@ Adult woman with warm brown skin, dark eyes, full lips, a broad natural nose, an
 
 Full-body or wide shot of PIXIE, an adult woman with warm brown skin and tight black curls. Keep the full silhouette visible. For the turnaround look, use a deep teal jacket with gold piping and fine mint circuitry, charcoal trousers, and dark lace-up boots.
 
-### Motorcycle · riderless
+### PIXIE · Motorcycle form
 
-One riderless motorcycle, PIXIE herself, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.
+Show PIXIE in motorcycle form, on her own, in a three-quarter view with both wheels visible. Use the concept reference for the midnight teal bodywork, warm gold edging, mint illumination, and a small sigil worked into the bike. Keep the frame clear of human figures.
 
 ### Ethereal · dark cosmic
 
@@ -44,7 +44,7 @@ Use the portrait for close and medium likeness and the turnaround for full-body 
 - [Human turnaround](./assets/pixie-kit-human-turnaround.webp) — Concept. One human avatar design in front, side, back, and three-quarter views.
 - [Dark cosmic](./assets/pixie-kit-ethereal.webp) — Concept. PIXIE in the ethereal plane.
 - [Luminous hologram](./assets/pixie-kit-hologram.webp) — Concept. PIXIE as a hologram-like ghost.
-- [Four-form board](./assets/pixie-forms-proposal.webp) — Concept. Clockwise from upper left: ethereal, hologram, far-future nanobots, and riderless motorcycle.
+- [Four-form board](./assets/pixie-forms-proposal.webp) — Concept. Clockwise from upper left: ethereal, hologram, far-future nanobots, and PIXIE in motorcycle form.
 - [Sigil · starburst](./assets/pixie-kit-sigil-starburst.webp) — Era unassigned. Gold starburst with a luminous teal center.
 - [Sigil · swept gold](./assets/pixie-kit-sigil-swept.webp) — Era unassigned. Swept gold curves around the teal star.
 - [Sigil · portrait](./assets/pixie-kit-sigil-portrait.webp) — Era unassigned. Gold framing and a teal star around PIXIE’s profile.
@@ -53,7 +53,7 @@ Use the portrait for close and medium likeness and the turnaround for full-body 
 
 PIXIE is the motorcycle. Outrider is the short motorcycle jacket.
 
-- [Riderless concept](./assets/pixie-forms-proposal.webp) — The lower-left panel is a verified riderless motorcycle concept.
+- [PIXIE · Motorcycle form](./assets/pixie-forms-proposal.webp) — The lower-left panel shows PIXIE in motorcycle form.
 - Library-to-road art is mentioned in chat history. The image file has not been located.
 - The Grad Student equipment sheet is mentioned in chat history. Its motorcycle views have not been verified as a separate PIXIE design.
 
@@ -66,7 +66,7 @@ Recorded voice and casting are open. For writing, let PIXIE describe what she ca
 ## Character guardrails
 
 - Keep the human likeness anchored to the approved portrait.
-- For a riderless form reference, show PIXIE as the entire motorcycle. Outrider is the short motorcycle jacket.
+- For a motorcycle design reference, show PIXIE as the entire bike, on her own. Outrider is the short motorcycle jacket.
 - Keep the far-future nanobot form in its own era.
 - Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide.
 
