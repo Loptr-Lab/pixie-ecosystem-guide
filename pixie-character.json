@@ -49,44 +49,30 @@
     {
       "title": "Sigil · starburst",
       "url": "./assets/pixie-kit-sigil-starburst.webp",
-      "status": "Era unassigned",
+      "status": "Sigil reference",
       "description": "Gold starburst with a luminous teal center."
     },
     {
       "title": "Sigil · swept gold",
       "url": "./assets/pixie-kit-sigil-swept.webp",
-      "status": "Era unassigned",
+      "status": "Sigil reference",
       "description": "Swept gold curves around the teal star."
     },
     {
       "title": "Sigil · portrait",
       "url": "./assets/pixie-kit-sigil-portrait.webp",
-      "status": "Era unassigned",
+      "status": "Sigil reference",
       "description": "Gold framing and a teal star around PIXIE’s profile."
     }
   ],
-  "motorcycle": {
-    "references": [
-      {
-        "title": "PIXIE · Motorcycle form",
-        "url": "./assets/pixie-forms-proposal.webp",
-        "description": "The lower-left panel shows PIXIE in motorcycle form."
-      }
-    ],
-    "archive_leads": [
-      "Library-to-road art is mentioned in chat history. The image file has not been located.",
-      "The Grad Student equipment sheet is mentioned in chat history. Its motorcycle views have not been verified as a separate PIXIE design."
-    ],
-    "distinct_four_design_set_verified": false
-  },
   "voice": {
     "status": "open",
-    "writing": "Recorded voice and casting are open. For writing, let PIXIE describe what she can read, name uncertainty, and explain a consequence. In the Incident Review, she explains tissue integration and warns that separation might hurt.",
+    "writing": "PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. Her speaking voice is still open.",
     "source": "https://pixie.pckt.blog/pixie-incident-review-r417uz7"
   },
   "guardrails": [
     "Keep the human likeness anchored to the approved portrait.",
-    "For a motorcycle design reference, show PIXIE as the entire bike, on her own. Outrider is the short motorcycle jacket.",
+    "Keep Outrider as the short motorcycle jacket. PIXIE is the motorcycle.",
     "Keep the far-future nanobot form in its own era.",
     "Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide."
   ],
@@ -101,5 +87,31 @@
       "note": "MyBibliotheca is an optional personal reading tracker recommended in The Threshold handbook. It runs independently of the circle."
     }
   },
-  "rights": "The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders."
+  "rights": "The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.",
+  "prompt_references": {
+    "Close and medium · human": {
+      "url": "https://raw.githubusercontent.com/ibloud/character-training/main/approved-book-club.jpg",
+      "label": "Approved portrait"
+    },
+    "Full and wide · human": {
+      "url": "./assets/pixie-kit-human-turnaround.webp",
+      "label": "Human turnaround"
+    },
+    "PIXIE · Motorcycle form": {
+      "url": "./assets/pixie-forms-proposal.webp",
+      "label": "Four-form board · lower left"
+    },
+    "Ethereal · dark cosmic": {
+      "url": "./assets/pixie-kit-ethereal.webp",
+      "label": "Dark cosmic concept"
+    },
+    "Hologram · luminous ghost": {
+      "url": "./assets/pixie-kit-hologram.webp",
+      "label": "Luminous hologram concept"
+    },
+    "Nanobots · far future": {
+      "url": "./assets/pixie-forms-proposal.webp",
+      "label": "Four-form board · lower right"
+    }
+  }
 }
