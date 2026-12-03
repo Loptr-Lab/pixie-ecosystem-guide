@@ -54,7 +54,6 @@ Use the portrait for close and medium likeness and the turnaround for full-body 
 PIXIE is the motorcycle. Outrider is the short motorcycle jacket.
 
 - [Riderless concept](./assets/pixie-forms-proposal.webp) — The lower-left panel is a verified riderless motorcycle concept.
-- [Rainy-city motion study](https://cdn.shopify.com/s/files/1/0765/8435/3882/files/pixie-outrider-video-poster.jpg?v=1794726629) — The producer pitch supplies this poster as an earlier motion-study reference with a rider. Its bike design has not been matched to the four-version set.
 - Library-to-road art is mentioned in chat history. The image file has not been located.
 - The Grad Student equipment sheet is mentioned in chat history. Its motorcycle views have not been verified as a separate PIXIE design.
 
