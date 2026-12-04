@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { FOCUS_AREAS, PIXIE_ROLES } from "../src/data.js";
@@ -72,3 +72,5 @@ for (const file of ["evidence-package.schema.json", "evidence-workflow.md", "evi
 for (const file of ["pixie-kit-human-turnaround.webp","pixie-kit-ethereal.webp","pixie-kit-hologram.webp","pixie-kit-sigil-starburst.webp","pixie-kit-sigil-swept.webp","pixie-kit-sigil-portrait.webp"]) {
   copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
 }
+
+cpSync(path.join(root, "assets", "akasha"), path.join(output, "assets", "akasha"), { recursive: true });
