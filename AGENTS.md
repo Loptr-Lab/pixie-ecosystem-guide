@@ -2,11 +2,11 @@
 
 Scope: this repository. Existing public PIXIE guide and Companion source in apps/companion; guide, client/plugin and runtime are distinct.
 
-Before work, explicitly read the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/docs/agent-design-continuity/docs/ECOSYSTEM_INSTRUCTIONS.md)
+Before work, explicitly read the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md)
 (or `docs/ECOSYSTEM_INSTRUCTIONS.md` in a locally available `ibloud/ibloud.github.io` checkout),
 then the local sources below and any applicable nested `AGENTS.md`.
-A link does not automatically load or inherit instructions. The shared file is under
-review in portfolio PR #59; it is not yet a merged production record. If unavailable,
+A link does not automatically load or inherit instructions. The shared instructions merged through
+portfolio PR #59. Read current main. If unavailable,
 identify the gap and stop only work dependent on it; do not fabricate its contents.
 Local security, privacy, canon, license, tests and release authority remain local.
 
@@ -89,3 +89,8 @@ that menu, not in duplicate footer/owner-only setup controls. Use explicit
 project-information consent language, not a blanket claim of no private access.
 Use deployment/RAILWAY.md's existing cutover gates; consolidation is incomplete
 until one canonical runtime serves users and the old writable runtime is retired.
+
+
+## Hosting portability authority
+
+Railway is the current canonical hosted runtime, not a permanent PIXIE architectural requirement. Refer to [`apps/companion/deployment/HOSTING-PORTABILITY.md`](apps/companion/deployment/HOSTING-PORTABILITY.md) for documented hosting alternatives and migration criteria. Portability documentation does **not** authorize provisioning another host, moving data or secrets, changing DNS or infrastructure, or retiring Railway. Any migration requires explicit owner approval, verified backups and restore, reviewed cutover, and acceptance gates. Until then, Railway remains canonical.
