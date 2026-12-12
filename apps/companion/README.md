@@ -377,3 +377,316 @@ and cross-user/ungranted-machine denial. Browser acceptance must show the saved
 failure state and notice without reporting success. The existing helper and
 central styles are unaffected. This is source review only; no deployment or
 live-provider acceptance is implied.
+
+## Story references, Creator handoff and deck authority — review 9 November 2026
+
+This review extends PR #14 (`ea923bb`) rather than reimplementing Story Finder.
+The existing implementation gap was the absence of search/selection in My projects.
+The canonical ecosystem map remains
+[ECOSYSTEM_ARCHITECTURE.md](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_ARCHITECTURE.md).
+Its dated source-identification hold predates the later recovered module and
+27 October runtime amendment above; no source migration is performed here.
+
+| Responsibility | Existing authority / implementation | Boundary |
+| --- | --- | --- |
+| Private project creation and persistence | This module: `app/creator-workspace.tsx`, `lib/workspace.mjs`, `lib/workspace-browser.mjs`, `lib/workspace-store.mjs`, `server.mjs` | Existing server-verified DID workspace; static previews use explicitly labelled origin-local IndexedDB. No parallel database. |
+| Public story retrieval and Ledger v2 | Made-Sick PR #72; byte-identical pinned `public/shared/story-retrieval.js` and `story-ledger.js`, provenance in `story-source.json` | Read-only public evidence; no private records or automatic canon acceptance. |
+| MCP story tools | `lib/companion.mjs`, `lib/story-discovery.mjs`, PR #14 | Existing authenticated transport; website identity is not plugin authorization. PR #12 remains separate and disabled. |
+| Project reference review | `app/story-references.tsx`, existing My projects create/edit flow | Explicit selected-text/destination review before transactional save. |
+| Creative preparation | `ibloud/pixie-creator-os`: `creator-model.js`, `creator.js`, `creator-environment.js` | Local-first media context, credits and accessibility text; reviewed return, not synchronization. |
+| Deck definitions and rules | Each deck's owning source; see inventory below | Companion stores references and annotations, never takes over rules/canon. |
+
+```mermaid
+flowchart LR
+  Public[Public account records] --> Retrieval[Made-Sick retrieval]
+  Retrieval --> Review[Companion inspect / select / review]
+  Review -->|explicit save| Project[Existing authorized project storage]
+  Project -->|user download| Ledger[Ledger v2 / workspace backup]
+  Project -->|explicit selected-project handoff| Creator[Creator OS local preparation]
+  Creator -->|return draft then review and save| Project
+  Deck[Owning deck source and pinned version] -->|reference only| Project
+```
+
+Implemented on the review branch: optional account/query/provider/page-bounded
+search in project creation and existing-project Sources and evidence. Continuation
+keeps prior matches; cancellation, coverage and errors are visible. Reposts and
+other authors' contextual posts remain inspectable but cannot be relabelled as
+account-authored attachments. Replies retain their reply flag; surrounding thread
+text is not silently included. Original text is rendered as text, never HTML.
+Up to 25 selected original records can be reviewed per attachment. A save failure
+reports no success. Creation plus references is one existing storage transaction.
+
+`workspace_attach_stories` and optional creation fields `story_result_json` /
+`stories_reviewed` use the same project authorization and storage transaction.
+Each source may contain an additive `storyReference: {result, ledger}`:
+`result` contains the reviewed actor and one original match, including retrieval
+endpoint/time/source and identity-verification caveat; `ledger` is unchanged
+Made-Sick Ledger v2 with URI, CID, author DID, source/selection times and original
+text. Old backups without this field remain valid. Current exports/imports retain
+it exactly. Earlier application versions reject unknown fields rather than safely
+round-trip new backups; use this version for restoring backups with references.
+A URI/CID already present is deduplicated; a changed CID at the same URI is
+rejected for separate review. Import provenance remains untrusted, not reverified.
+Existing workspace size/count limits still apply. No database migration is added.
+
+### Existing Creator OS handoff contract
+
+Reviewed current Creator source at `9358a26f97f6012e3107dd61ae96075ea1889569`.
+Companion's `lib/creator-handoff.mjs` already binds an opened Creator tab, exact
+origin, initiating DID and project. Sender and receiver recheck the originating
+session before saving. The user reviews the return in Companion; a successful
+`workspace_add_note` response precedes the saved acknowledgement.
+
+| Contract item | Existing behavior / precise limitation |
+| --- | --- |
+| Outbound | Explicitly send selected project ID, name, purpose, initiating DID, and last saved Creator draft. Other notes/projects and credentials excluded. |
+| Return | `pixie-creator-return/v1`, receipt ID, JSON `pixie-artist-draft/v1`; 9,000-character limit. Draft carries title/link/caption/credits/description, rights statement, destination, recorded links and bounded environment references. |
+| Authority | Creator validates its draft; Companion validates the receipt envelope and draft schema marker. Receipt data remains untrusted creator context, not accepted canon, proof of rights or instructions. Companion does not claim full Creator-model validation. |
+| Destination | Existing initiating project only. Create/select it in Companion first. No automatic new-project creation or destination inferred from imported data. |
+| Duplicates/conflicts | Identical receipt is deduplicated; changed receipts append notes. No silent overwrite or merge. Receipt ID and draft `pixie_id` are not card/source IDs. |
+| Exclusions | Media bytes, local file paths, credentials, automatic uploads/publication, account linking and automatic synchronization. |
+| Recovery | Failed save receives no acknowledgement. Retain/download draft and retry after restoring the initiating account/project. Oversized/disconnected work uses existing manual download/import. |
+| Research references | Creator's separate Story Router imports Ledger v2 through `story-ledger.js`; the artist-draft return does not carry arbitrary Story Router selections. Companion's reviewed Ledger v2 references remain separate. No automatic bridge is claimed. |
+
+No extension to Creator OS was necessary to expose the existing bounded handoff.
+Existing Companion handoff tests cover origin/source/session binding and save
+review; cross-origin live compatible-release, iPad and VoiceOver acceptance remain
+unverified. A new Story Router-to-artist-draft bridge requires an explicit contract
+extension preserving Ledger IDs and review, rather than copying a second project
+store.
+
+### Card data and cross-brand export contract — proposal, no storage change
+
+Current source inventory: Veiled Dominion engine main
+`b190754456549e313f1971f92fde3f35c296a97d` owns its canonical rules and contract
+versioning. Paragon-Reborn main `3ddb52994be4450c11c54ec07d2288372587a375`
+owns `docs/ORIGINAL_HERO_CARD_DIRECTION.md` and the existing v1 rules schema and
+`first-slice-v1.json` fixture (`tarot-strength`). Its new original hero-card
+mechanics remain proposals, separate from historical tarot material and Veiled
+Dominion canon. The direction explicitly requires stable IDs independent of
+printed numbers, and defers playing-card/tarot mappings. No universal production
+card catalog, ownership registry or card-order API has been verified in these
+reviewed sources. This inventory does not establish every ecosystem deck's owner;
+additional decks must supply their own authoritative source before integration.
+
+Use project-owned definitions and a shared portable contract. Physical database
+hosting is a later implementation choice; a single host must still enforce these
+logical ownership boundaries. Cross-branding creates a versioned presentation
+variant pointing at an approved card revision, never rewrites the source deck.
+
+| Record | Owner / source of truth | Access and mutation | Version and export/import rule |
+| --- | --- | --- | --- |
+| Deck/card definition | Owning deck repository or its explicitly designated service | Read under its actual license; only its maintainer-approved process changes definitions | Namespaced deck/card IDs plus immutable source commit/content revision. Export approved definition or source reference according to rights; reject unsupported versions. |
+| Rules / narrative canon / provenance | Relevant project rules and canon authority | Reviewed project changes; AI proposals and user annotations do not amend canon | Pin rules/content versions and source evidence. Keep original text and attribution distinct from adaptations. |
+| User collection / ownership claim | User record, with issuer evidence where available | Private to user; user edits their claims; only a trusted issuer verifies entitlement | A claim or card image grants no IP ownership. Export only user-authorized data; retain verification status. |
+| Project selections / annotations | Authorized Companion project | Project owner via existing project storage; no write to deck origin | Reference exact deck/card revision. Preserve annotations separately; duplicates by namespaced ID/version, explicit conflicts. |
+| Draft changes / brand variant | Creator's local draft or explicitly selected project | Creator edits proposal; deck owner accepts canonical changes | Separate draft/variant ID and revision, source card reference, brand assets and rights metadata. Import as draft, never replace canon. |
+| Gameplay/session state | Owning game runtime | Runtime validates moves and state; Companion/print tools cannot mutate it | Pin rules/content version, selected IDs and replay/choice events. Separate from collection and artwork exports. |
+| Print/render package | User-reviewed export snapshot | Exporter reads approved content and brand variant; manufacturer receives only explicitly submitted files | Schema version, deck/card IDs/revisions, ordered front/back mapping, template/brand revision, checksums, attribution/rights and vendor-specific print profile. Import validates schema, identities and conflicts; no write-through. |
+
+Proposed package fields: `schemaVersion`, `packageId`, `ownerProject`, `deckId`,
+`deckRevision`, `rulesRevision`, `cards[{cardId,cardRevision,sourceRef,front,back}]`,
+`brandVariant{id,revision,sourceDeckRef}`, `templateRevision`, `printProfile`,
+`provenance`, `rights`, `assetChecksums`. Names are proposed, not an implemented
+schema or an assertion of rights. Missing authority, rights, source revision or
+asset files must produce an actionable validation failure, never a guessed value.
+
+Use JSON for identity/provenance and a CSV projection for renderer variables;
+package rendered assets and a manifest with deterministic ordering. Polotno and
+QPMN are candidate rendering/fulfillment adapters from the user's references;
+current account access, endpoints and printer specifications have not been
+independently verified here. Rendering and ordering are separate steps. A digital
+Deck of Cards API does not establish print fulfillment or authority over authored
+decks. No ordering integration, purchase or API credential collection is added.
+
+For onboarding, offer one useful starter task with click/keyboard alternatives to
+dragging, optional short motion and reduced-motion support. Keep a clear Skip to
+workspace and a reopenable help deck. Checklist completion must not gate workspace
+access. Task cards are UI objects, not canonical game-card definitions. This is a
+UX recommendation; no onboarding redesign was bundled into the reference workflow.
+
+### Verification and release boundary for this increment
+
+Companion unit/integration/security suite: 89 tests pass; TypeScript and Vite
+production build pass. Existing guide syntax/content checks and static build pass.
+`tests/browser-story-references.cjs` exercises create and existing-project review,
+save/reload, deduplication, original-text rendering and Ledger download in Chromium
+with fixture providers, plus 320/390/820px reflow at 24px text. The existing
+`tests/browser-workspace.cjs` covers server and origin-local browser storage,
+restart, backup/restore and normal project/task/source regression behavior.
+Creator handoff's three existing unit tests pass. Provider pagination, cancellation,
+429, empty and unavailable cases are covered through the pinned retrieval module.
+
+Commands: `pnpm test`, `pnpm run typecheck`, `pnpm run build` in this module;
+`node tests/check.mjs` and `node scripts/build.mjs` in the guide root. Browser
+runners use `PIXIE_PLAYWRIGHT_MODULE` to point at the external test harness;
+no production dependency was added. Source checksums remain pinned and tested.
+
+These results do not verify live providers in the new UI, physical iPad Safari /
+VoiceOver, deployed backend, installed ChatGPT plugin, or cross-origin Creator
+live acceptance. PR #14's published historical local-HTTP/direct-PDS evidence is
+prior evidence, not a new production claim. Its existing preview predates this
+increment. PR #12 remains open and disabled; security/release gates are untouched.
+No merge, Railway release, storage migration, auth/DNS change, installed-plugin
+update, purchase or old-runtime retirement is authorized by these tests.
+
+## Standard.site references and explicit project imports — review 9 November 2026
+
+This increment follows PR #15 (`2779d5b`) and PR #14 rather than replacing either.
+Both and Made-Sick PR #72 were open at inspection; guide main was `2ea7361`.
+Creator main was `9358a26`. Current source, AGENTS.md, release gates, relevant
+schemas and PR records were inspected. Made-Sick already owns Standard.site
+lookup in `published-work.js` and its Sifa/published-work documentation. The exact
+unmet need was project-governed review/import in Companion, not another reader,
+directory, project database or publication service. The canonical ecosystem
+architecture remains the linked governance source above.
+
+Made-Sick's `review/standard-reference-contract` extends its reusable readers with
+`standard-references.js`; Companion uses byte-identical copies, pinned separately
+in `public/shared/standard-source.json`. Creator's matching context validator is
+pinned there to its own owning source. Existing Bluesky Ledger v2 and its pins are
+unchanged. `pixie.standard-reference/v1` and `pixie.standard-import/v1` are explicit
+new snapshot contracts, not an implicit Ledger schema expansion.
+
+### Project import definition and save contract
+
+Projects without `importDefinition` remain valid. They show an explanatory state;
+reference attachment still works independently, while metadata/content import
+fails closed. Only the authorized owner explicitly configuring supported imports
+creates `pixie.project-import/v1`; no project title, remote record or AI suggestion
+selects a permissive default. The UI presents these fields before confirmation:
+
+| Field | Supported values / application ceiling |
+| --- | --- |
+| `schema` | `pixie.project-import/v1` |
+| `collections` | Explicit subset of `site.standard.document`, `site.standard.publication` |
+| `operations` | Explicit subset of reference, metadata, content; configuration UI offers metadata/content while standalone reference attachment remains independent |
+| `formats` | `text/plain` only |
+| `maxItems` | 1–25 imported snapshots per project (standalone reference attachments excluded) |
+| `maxTextLength` | 1–20,000 characters; the existing workspace's 2MB/record limits also apply |
+| `destination`, `contentDestination` | Existing `sources`, separate `imported-drafts` |
+| Provenance, rights, review | Required provenance, explicit review, permission declaration when copying content; no independently verified rights claim |
+| `conflictPolicy` | `reject-revisions`: no silent overwrite or refresh |
+| `creatorDestination` | Explicit boolean; unchecked by default, plus separate exact-payload review required for any handoff |
+
+`workspace_configure_imports` validates and saves the definition through the
+existing authorized workspace transaction. `workspace_import_standard` validates
+the selected snapshot and operation, then atomically saves provenance separately
+from a new local draft. `workspace_edit_imported_draft` edits that draft alone.
+New fields are additive; no storage migration runs. Backups round-trip provenance,
+recorded definition, permission declaration and local edits. Earlier application
+versions may reject these new fields; restore such backups using this version.
+
+Reference attachment copies stable identity, title, attribution, revision, dates,
+publication relationship and retrieval/verification evidence; description/body
+are excluded. Metadata additionally copies the description. Supported content
+copies the exact plain-text representation into a separate local draft and keeps
+the immutable source snapshot free of body text. Every confirmation names the
+project, destination, copied/excluded fields and relevant definition. None becomes
+accepted canon, a canonical card definition, executable instructions or verified
+ownership. Local notes and canonical source records remain distinct.
+
+Same URI/CID/operation imports deduplicate. A later changed CID is rejected even
+if local edits exist; nothing is overwritten. A different operation on the same
+revision can create its own explicit snapshot. New definitions govern future
+imports and Creator transfers; historical snapshots retain their original
+reviewed definition. Source disappearance or publication failure is reported;
+there is no inferred replacement, background refresh or remote deletion
+propagation. PDS deletion does not establish deletion from pckt or other copies.
+
+### Supported retrieval and precise limits
+
+The shared reader uses existing verified handle/DID/current-PDS handling, closed
+provider restrictions, no credentials, manual redirects, request timeout and
+bounded decoded responses. It supports an account/collection page (up to 20
+records, explicit continuation and cancellation) or one exact Standard.site AT-URI.
+A URL alone is a link, not record identity; no arbitrary URL importer is added.
+Repeated cursors, identity mismatch, malformed provenance, errors and rate limits
+remain visible. Requests do not use publishing scopes or private-workspace data.
+
+Snapshots retain author DID/handle, collection/rkey/AT-URI, CID, publication
+relationship and resolved publication CID, canonical URL, source publish/update
+dates, retrieval timestamp/endpoint, content type/representation and verification
+limitations. CID and account records are source-reported; no signature verification
+is claimed. A missing publication or document-specific path yields no invented
+canonical URL; save asks the user to retry after resolving that source.
+
+Standard.site's current lexicon leaves rich bodies open-ended. Public pckt sample
+records contain `blog.pckt.content` (`items`) and separate `textContent`. Only that
+schema-defined plain-text field is copied. Rich bodies, HTML, blobs, media and
+undocumented REST/oEmbed APIs are not converted or fetched. Missing or over-limit
+plain text remains reference-only with an explanation. Application ceilings may
+be stricter than lexicon maxima.
+
+Website-to-record checks are separate, explicit and bounded. The publication
+`.well-known` endpoint and browser-parsed document head link are compared to the
+exact AT-URI. Only reviewed pckt.blog hosts are fetched. Custom domains,
+unsupported providers, CORS/network errors, unavailable parsers, redirects and
+mismatches do not become verification success. A match confirms reciprocal web
+association only, not authorship, rights, ownership or cryptographic verification.
+
+Primary documentation checked: [document schema](https://standard.site/docs/lexicons/document/),
+[publication schema](https://standard.site/docs/lexicons/publication/),
+[reciprocal verification](https://standard.site/docs/verification/),
+[AT Protocol XRPC](https://atproto.com/specs/xrpc), and [pckt](https://pckt.blog/).
+Exact linked schema CIDs and the live pckt representation evidence are recorded
+in Made-Sick's existing `docs/story-finder-retrieval.md` review addition.
+
+### Creator and publishing boundaries
+
+Artist-draft v1 cannot represent imported Standard.site source identities. The
+small extension is `pixie.standard-creator-context/v1`, carried in the existing
+origin-bound handoff's v2 message/receipt. The source contract, exact fields,
+limits, tests and backward compatibility are documented in Creator's existing
+`docs/artist-workflow.md`; both applications use the same strict validator.
+
+The project must explicitly permit the Creator destination and relevant
+collection/content. The user selects one saved source and reviews the exact
+payload. Companion rechecks current private project data and permission before
+sending; an older Creator that does not advertise support receives no project
+payload when this extension is requested. With no imported context selected,
+v1 behavior remains unchanged. Context appears read-only in My PIXIE, in memory;
+it is not silently merged into captions or restored from an older receipt.
+
+Explicit return retains source ID/CID/attribution beside the artist draft.
+Companion rechecks the initiating DID/project, current definition and unchanged
+approved payload before the existing reviewed private-note save. Failed/oversized
+returns receive no false acknowledgement. Sign-out/disconnect clears the Creator
+context. Media bytes, credentials, other imports and automatic synchronization
+are excluded. Compatible source in review is not proof that both live origins
+are deployed or accepted.
+
+After independently publishing through the chosen service, the user can record
+its public URL using the existing Sources and evidence form, labelled as a
+user-reported external publication. That record is not proof of publishing or
+delivery. Existing Creator sharing/link-receipt controls remain manual. No new
+publisher, AT Protocol writes, account linking, OAuth scope, credential form or
+change to PR #12 is introduced. Deck ownership/export contracts remain separate.
+
+### Validation and acceptance ledger
+
+- Companion unit/integration/security tests, typecheck and production build;
+  existing guide checks/build. New negative tests cover missing/disallowed policy,
+  rights/review, malformed/unsafe snapshots, cross-workspace IDs and unauthenticated
+  or unscoped-machine import access. Shared-source checksums remain enforced.
+- `tests/browser-standard-imports.cjs`: fixture account discovery → source/link
+  preview → explicit definition → review → reference/content import → local edit
+  → save/reopen/export, revision conflicts and inert source markup in server and
+  browser-local stores; 320/390/820px at 24px text and keyboard controls.
+- Creator's `tests/browser-standard-handoff.cjs`: two real local application
+  surfaces, synthetic upstream identity and source fixtures, capability negotiation,
+  reviewed v2 return, authorized private save and logout clearing. Creator's
+  existing unit/browser suite remains required; v1 handoff regressions remain.
+- Live, read-only provider evidence: exact public document
+  `at://did:plc:o6kuv3yieti2vqrb7ckmd5vg/site.standard.document/3mzkofw7ak7xb`
+  resolved with source-reported CID, publication URL and 3,056-character plain
+  text. A separate page returned 14 records plus continuation. No private import,
+  installed MCP invocation or live publishing was performed in that check.
+
+Fixture/browser checks do not establish live pckt reciprocal verification, browser
+CORS across all providers, deployed backend, installed plugin, physical Safari /
+VoiceOver or compatible live Creator releases. No merge, production release,
+plugin activation, storage migration, DNS/authentication change, purchase or
+retirement is performed. All existing backup, independent security and release
+gates remain in force. Source commits, checks and automatic preview links belong
+to the focused review PRs, not to a production-acceptance claim.
