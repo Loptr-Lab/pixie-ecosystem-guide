@@ -1,3 +1,17 @@
+## Current owner direction — 27 October 2026
+
+The one canonical Companion application runtime is the existing Railway service:
+https://pixie-project-companion-production.up.railway.app/.
+This repository's public guide is navigation, and ChatGPT is a client integration.
+The old ChatGPT Site is a temporary migration source to retire after accepted
+replacement/data/client verification and explicit approval, not a permanent
+second writable Companion. Prepared navigation routes to Railway. Existing
+source identities, OAuth callbacks and installed endpoints are preserved while
+migration dependencies remain unresolved. Where dated hosting/DNS/source claims below differ, this direction supersedes
+them. Existing build and contribution instructions remain applicable. No DNS or
+hosting change is authorized here. Follow the existing
+[canonical cutover inventory](apps/companion/deployment/RAILWAY.md).
+
 # PIXIE hosting and DNS
 
 Decision recorded 18 October 2026: use the existing public GitHub guide as the
@@ -20,12 +34,12 @@ run the current server endpoints. Those endpoints presently include
 headers. Moving their server requires an explicit replacement for authentication,
 deployment and acceptance testing, not just DNS or a copied HTML file.
 
-Main currently contains the guide. The authoritative Companion module is under
-review in [PR #5](https://github.com/Loptr-Lab/pixie-ecosystem-guide/pull/5), at
-`apps/companion/`. This does not establish completed migration, plugin cutover
-or Tangled synchronization. See the dated runtime evidence below.
+This repository currently publishes the guide source, not the complete companion
+application source. Full runtime-source publication and deployment synchronization
+remain a separate bounded task. Do not claim the server has migrated or that a
+source mirror is its new authority without an actual release handoff.
 
-## Historical guide blocker — 18 October 2026
+## Verified blocker
 
 At commit f595cce2546e8346737170227ab46a99ee2e3e7e the guide's build and artifact
 upload succeeded, but the deployment job returned 404 and explicitly requested
@@ -72,6 +86,8 @@ validation fails, retain existing links and diagnose the failed step. Do not
 change other project domains or remove a working runtime to force the cutover.
 
 ## Companion runtime status — 27 October 2026
+
+Historical evidence only. Follow the current Railway instructions above and [deployment record](apps/companion/deployment/RAILWAY.md).
 
 Authenticated Railway reads supersede the earlier preparation-time access blocker
 in PR #5's deployment instructions. No Railway changes were made by this review.
