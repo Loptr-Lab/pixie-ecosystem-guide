@@ -3517,7 +3517,6 @@ letter-spacing:-.035em;
   display: none;
 }
 
-/* Override the legacy global 12px !important note rule only inside this menu. */
-.pixie-bubble .note{font-size:1em!important}
+.pixie-bubble .note { font-size: 1em; }
 
 .weaver-exact-text {white-space:pre-wrap;overflow-wrap:anywhere;}
