@@ -1,6 +1,6 @@
 # PIXIE Character Kit
 
-Draft for review.
+Draft for review. Claudia.gallery is a presentation-format reference only, not canon.
 
 PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.
 
@@ -66,7 +66,10 @@ PIXIE says what she can read, what she can infer, and where she’s uncertain. I
 ## Character guardrails
 
 - Keep the human likeness anchored to the approved portrait.
-- Keep Outrider as the short motorcycle jacket. PIXIE is the motorcycle.
+- The Outrider is the short motorcycle jacket worn by the graduate student, Violet or Death’s Daughter, not PIXIE. PIXIE herself becomes the motorcycle.
+- Claudia.gallery is a reference for the kit’s presentation format only; it is not a source of character identity, costume, story, abilities or canon.
+- Keep approved identity, concept artwork and proposed production directions distinct. A concept, filename, prompt, tool output or merged page is not owner approval of new canon.
+- Keep era-specific manifestations separate. Born of the Engine depicts the far-future nanobot manifestation above the motorcycle; it does not establish a direct humanoid-to-motorcycle transformation sequence. Ask the owner before deciding transition mechanics, opening/closing states or new character attributes.
 - Keep the far-future nanobot form in its own era.
 - Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide.
 
