@@ -3516,3 +3516,6 @@ letter-spacing:-.035em;
 [hidden] {
   display: none;
 }
+
+/* Existing character-kit review media: shared stylesheet, no page-local overrides. */
+.pixie-guide .ecosystem-visual video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9}

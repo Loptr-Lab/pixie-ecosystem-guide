@@ -72,7 +72,10 @@
   },
   "guardrails": [
     "Keep the human likeness anchored to the approved portrait.",
-    "Keep Outrider as the short motorcycle jacket. PIXIE is the motorcycle.",
+    "The Outrider is the short motorcycle jacket worn by the graduate student, Violet or Death’s Daughter, not PIXIE. PIXIE herself becomes the motorcycle.",
+    "Claudia.gallery is a reference for the kit’s presentation format only; it is not a source of character identity, costume, story, abilities or canon.",
+    "Keep approved identity, concept artwork and proposed production directions distinct. A concept, filename, prompt, tool output or merged page is not owner approval of new canon.",
+    "Keep era-specific manifestations separate. Born of the Engine depicts the far-future nanobot manifestation above the motorcycle; it does not establish a direct humanoid-to-motorcycle transformation sequence. Ask the owner before deciding transition mechanics, opening/closing states or new character attributes.",
     "Keep the far-future nanobot form in its own era.",
     "Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide."
   ],
@@ -113,5 +116,45 @@
       "url": "./assets/pixie-forms-proposal.webp",
       "label": "Four-form board · lower right"
     }
-  }
+  },
+  "canonical_kit": "https://pixie.loptrlab.com/pixie-character.html",
+  "motion_studies": {
+    "status": "Concept proofs; not approved canon",
+    "videos": [
+      {
+        "title": "First cinematic",
+        "url": "./assets/PIXIE-cinematic-01-kit.mp4",
+        "status": "Concept proof",
+        "duration_seconds": 10,
+        "description": "Cropped from new unobstructed screen recording. No browser or recording controls; loop restart removed; recorded audio retained. Not original generation export or approved canon.",
+        "poster": "./assets/PIXIE-cinematic-01-poster.jpg",
+        "presentation": "Embedded playback only; no video download offered. Screen-recorded derivative, not original export."
+      }
+    ],
+    "production_record": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md",
+    "next_direction": "Slower time-distorted movement; camera follows particle swoosh; matched-motion cuts. Proposed, not generated.",
+    "continuity_sheet": "Draft",
+    "hero_scene": "Unapproved variation",
+    "credit_status": "Exact charges and available credits unreconciled. 80-credit message is a hold requirement, not a verified debit. No new generation or top-up.",
+    "limitations": "First clip is a cropped screen recording, not original export. Second remains obstructed; exact credit transactions unresolved.",
+    "second_version": {
+      "status": "Archived review evidence only; not displayed",
+      "reason": "Controls obscure source artwork",
+      "production_record": "https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md"
+    }
+  },
+  "companion_reference": {
+    "name": "Graduate student",
+    "turnaround": "https://raw.githubusercontent.com/ibloud/character-training/main/grad-student-turnaround.jpg",
+    "status": "Existing costume concept; legacy heading is not a renaming",
+    "identity": "Separate from PIXIE; approved paired portrait remains identity authority"
+  },
+  "incomplete_assets": [
+    "PIXIE expression sheet: ungenerated draft",
+    "Graduate-student expression sheet: ungenerated draft",
+    "Shared interaction sheet: ungenerated draft",
+    "Continuity sheet: draft",
+    "Narrative hero scene: unapproved variation",
+    "Voice/casting: open"
+  ]
 }

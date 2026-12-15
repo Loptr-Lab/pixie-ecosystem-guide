@@ -43,3 +43,16 @@ until one canonical runtime serves users and the old writable runtime is retired
 ## Hosting portability authority
 
 Railway is the current canonical hosted runtime, not a permanent PIXIE architectural requirement. Refer to [`apps/companion/deployment/HOSTING-PORTABILITY.md`](apps/companion/deployment/HOSTING-PORTABILITY.md) for documented hosting alternatives and migration criteria. Portability documentation does **not** authorize provisioning another host, moving data or secrets, changing DNS or infrastructure, or retiring Railway. Any migration requires explicit owner approval, verified backups and restore, reviewed cutover, and acceptance gates. Until then, Railway remains canonical.
+
+## Character kit and creative authority — owner correction, 15 December 2026
+
+Applies to the public character kit and all related character-production handoffs, independently of the Companion runtime rules above.
+
+- Read [the existing character kit](pixie-character.md), its matching JSON and HTML, the approved source assets, and relevant conversation/assignment history before making a recommendation, prompt or edit. PR #28 is the merged kit baseline; amend it rather than rebuilding it.
+- The Outrider is the short motorcycle jacket worn by the graduate student, Violet or Death’s Daughter, not PIXIE. PIXIE herself becomes the motorcycle.
+- Claudia.gallery is a reference for the kit’s presentation format only; it is not a source of character identity, costume, story, abilities or canon.
+- Keep approved identity, concept artwork and proposed production directions distinct. A concept, filename, prompt, tool output or merged page is not owner approval of new canon.
+- Keep era-specific manifestations separate. Born of the Engine depicts the far-future nanobot manifestation above the motorcycle; it does not establish a direct humanoid-to-motorcycle transformation sequence. Ask the owner before deciding transition mechanics, opening/closing states or new character attributes.
+- Preserve PIXIE's approved Black human likeness (right of the paired portrait), warm brown skin, dark eyes, textured curls and recognizable features. IMG 3032 is a concept turnaround, not proof of a physical human body or authorization to assign The Outrider to PIXIE. Do not transfer Rebirth's eye convention or other characters' attributes to PIXIE.
+- Verify existing cards, asset connections, prior approval, job status, model settings and cost before paid generation. Reuse existing references; ask a focused question if canon or the required output is uncertain. Do not spend credits, create alternate canon, or restart work on an assistant's assumption.
+- Preserve current visual layout, source files and rights. The owner alone decides canon. Keep voice/casting and unverified motorcycle variants open. Synchronize the HTML, Markdown and JSON kit guidance when correcting it.
