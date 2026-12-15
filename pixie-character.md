@@ -86,3 +86,14 @@ PIXIE and the graduate student are shown reading together in the approved portra
 - [Character training source](https://github.com/ibloud/character-training)
 
 The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.
+
+## Motion studies — two concept proofs
+
+This page and its HTML/JSON versions are the single PIXIE character kit. Character Training holds production exercises and evidence, not a second kit.
+
+- [Initial cinematic](https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-01-review.mp4) — Concept proof. Cropped, muted screen-recorded review copy. Raised hand, motorcycle close-ups and engine-born figure; abrupt cuts remain.
+- [Continuity revision](https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-02-review.mp4) — Concept proof. Cropped, muted screen-recorded review copy. Opens with PIXIE beside the motorcycle; close-up cuts remain. Not approved transformation canon.
+
+These muted screen-recorded derivatives retain some overlays and playback repetition. Clean master exports remain unavailable. Neither establishes canon or a direct transformation between eras. Owner's next motion direction: slower time-distorted movement, camera following the swoosh, cuts concealed through matched motion. Not generated. Continuity sheet: draft; hero scene: unapproved variation.
+
+[Prompt/results and qualified credit record](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md). Actual per-job charges and available balance remain unverified; 80 credits was a hold warning, not an established debit. No new generation or top-up for this update.

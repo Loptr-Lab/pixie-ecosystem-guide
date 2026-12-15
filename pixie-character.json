@@ -116,5 +116,29 @@
       "url": "./assets/pixie-forms-proposal.webp",
       "label": "Four-form board · lower right"
     }
+  },
+  "canonical_kit": "https://pixie.loptrlab.com/pixie-character.html",
+  "motion_studies": {
+    "status": "Concept proofs; not approved canon",
+    "videos": [
+      {
+        "title": "Initial cinematic",
+        "url": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-01-review.mp4",
+        "status": "Concept proof",
+        "description": "Cropped, muted screen-recorded review copy. Raised hand, motorcycle close-ups and engine-born figure; abrupt cuts remain."
+      },
+      {
+        "title": "Continuity revision",
+        "url": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-02-review.mp4",
+        "status": "Concept proof",
+        "description": "Cropped, muted screen-recorded review copy. Opens with PIXIE beside the motorcycle; close-up cuts remain. Not approved transformation canon."
+      }
+    ],
+    "production_record": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md",
+    "next_direction": "Slower time-distorted movement; camera follows particle swoosh; matched-motion cuts. Proposed, not generated.",
+    "continuity_sheet": "Draft",
+    "hero_scene": "Unapproved variation",
+    "credit_status": "Exact charges and available credits unreconciled. 80-credit message is a hold requirement, not a verified debit. No new generation or top-up.",
+    "limitations": "Muted screen recordings; some overlays and repetitions remain; clean original exports unavailable."
   }
 }
