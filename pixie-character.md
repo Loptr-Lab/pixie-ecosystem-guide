@@ -89,7 +89,7 @@ The source character-training repository lists no reuse license. Artwork and sto
 
 ## Motion studies
 
-- [First cinematic — cropped ten-second MP4](./assets/PIXIE-cinematic-01-kit.mp4): concept proof. New unobstructed screen recording, cropped to artwork; no browser/recording controls, loop restart removed, recorded audio retained. Not an original generation export or approved transformation canon.
+- First cinematic — view in the [kit player](https://pixie.loptrlab.com/pixie-character.html#motion-studies): concept proof. New unobstructed screen recording, cropped to artwork; no browser/recording controls, loop restart removed, recorded audio retained. Not an original generation export or approved transformation canon.
 - Second cinematic: retained separately in [production evidence](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md), not presented as kit playback because controls obscure the supplied recording. No pixel reconstruction.
 
 Future direction: slower time-distorted movement, camera following the particle swoosh, matched-motion cuts. Proposed, not generated. Keep far-future manifestation distinct from earlier eras.

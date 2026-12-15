@@ -126,7 +126,9 @@
         "url": "./assets/PIXIE-cinematic-01-kit.mp4",
         "status": "Concept proof",
         "duration_seconds": 10,
-        "description": "Cropped from new unobstructed screen recording. No browser or recording controls; loop restart removed; recorded audio retained. Not original generation export or approved canon."
+        "description": "Cropped from new unobstructed screen recording. No browser or recording controls; loop restart removed; recorded audio retained. Not original generation export or approved canon.",
+        "poster": "./assets/PIXIE-cinematic-01-poster.jpg",
+        "presentation": "Embedded playback only; no video download offered. Screen-recorded derivative, not original export."
       }
     ],
     "production_record": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md",

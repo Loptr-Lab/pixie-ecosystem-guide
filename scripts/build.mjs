@@ -74,3 +74,8 @@ for (const file of ["pixie-kit-human-turnaround.webp","pixie-kit-ethereal.webp",
 }
 
 cpSync(path.join(root, "assets", "akasha"), path.join(output, "assets", "akasha"), { recursive: true });
+
+// Character-kit playback assets must ship beside the kit page.
+for (const file of ["PIXIE-cinematic-01-kit.mp4", "PIXIE-cinematic-01-poster.jpg"]) {
+  copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
+}
