@@ -87,13 +87,17 @@ PIXIE and the graduate student are shown reading together in the approved portra
 
 The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.
 
-## Motion studies — two concept proofs
+## Motion studies
 
-This page and its HTML/JSON versions are the single PIXIE character kit. Character Training holds production exercises and evidence, not a second kit.
+- [First cinematic — cropped ten-second MP4](./assets/PIXIE-cinematic-01-kit.mp4): concept proof. New unobstructed screen recording, cropped to artwork; no browser/recording controls, loop restart removed, recorded audio retained. Not an original generation export or approved transformation canon.
+- Second cinematic: retained separately in [production evidence](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md), not presented as kit playback because controls obscure the supplied recording. No pixel reconstruction.
 
-- [Initial cinematic](https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-01-review.mp4) — Concept proof. Cropped, muted screen-recorded review copy. Raised hand, motorcycle close-ups and engine-born figure; abrupt cuts remain.
-- [Continuity revision](https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-02-review.mp4) — Concept proof. Cropped, muted screen-recorded review copy. Opens with PIXIE beside the motorcycle; close-up cuts remain. Not approved transformation canon.
+Future direction: slower time-distorted movement, camera following the particle swoosh, matched-motion cuts. Proposed, not generated. Keep far-future manifestation distinct from earlier eras.
 
-These muted screen-recorded derivatives retain some overlays and playback repetition. Clean master exports remain unavailable. Neither establishes canon or a direct transformation between eras. Owner's next motion direction: slower time-distorted movement, camera following the swoosh, cuts concealed through matched motion. Not generated. Continuity sheet: draft; hero scene: unapproved variation.
+## Graduate-student companion references
 
-[Prompt/results and qualified credit record](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md). Actual per-job charges and available balance remain unverified; 80 credits was a hold warning, not an established debit. No new generation or top-up for this update.
+[Existing plum-outfit turnaround](https://raw.githubusercontent.com/ibloud/character-training/main/grad-student-turnaround.jpg). Front, side, back and three-quarter costume concept. Legacy Death’s Daughter heading is not a renaming of this kit. Identity remains anchored to the approved paired portrait; do not conflate the characters.
+
+## Working-kit completion and honest gaps
+
+Existing references and first cinematic are assembled here; this is the single character-kit destination, not a finished production model/rig. Ungenerated: PIXIE expression sheet, graduate-student expression sheet, shared interaction sheet. Continuity sheet remains draft; hero scene remains unapproved variation. Voice/casting open. Clean original exports and exact credit transactions unresolved. No new generation or purchase made. [Prompt/results and credit evidence](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md).

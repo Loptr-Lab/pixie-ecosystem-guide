@@ -122,16 +122,11 @@
     "status": "Concept proofs; not approved canon",
     "videos": [
       {
-        "title": "Initial cinematic",
-        "url": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-01-review.mp4",
+        "title": "First cinematic",
+        "url": "./assets/PIXIE-cinematic-01-kit.mp4",
         "status": "Concept proof",
-        "description": "Cropped, muted screen-recorded review copy. Raised hand, motorcycle close-ups and engine-born figure; abrupt cuts remain."
-      },
-      {
-        "title": "Continuity revision",
-        "url": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/assets/PIXIE-transformation-edit-02-review.mp4",
-        "status": "Concept proof",
-        "description": "Cropped, muted screen-recorded review copy. Opens with PIXIE beside the motorcycle; close-up cuts remain. Not approved transformation canon."
+        "duration_seconds": 10,
+        "description": "Cropped from new unobstructed screen recording. No browser or recording controls; loop restart removed; recorded audio retained. Not original generation export or approved canon."
       }
     ],
     "production_record": "https://raw.githubusercontent.com/ibloud/character-training/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md",
@@ -139,6 +134,25 @@
     "continuity_sheet": "Draft",
     "hero_scene": "Unapproved variation",
     "credit_status": "Exact charges and available credits unreconciled. 80-credit message is a hold requirement, not a verified debit. No new generation or top-up.",
-    "limitations": "Muted screen recordings; some overlays and repetitions remain; clean original exports unavailable."
-  }
+    "limitations": "First clip is a cropped screen recording, not original export. Second remains obstructed; exact credit transactions unresolved.",
+    "second_version": {
+      "status": "Archived review evidence only; not displayed",
+      "reason": "Controls obscure source artwork",
+      "production_record": "https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md"
+    }
+  },
+  "companion_reference": {
+    "name": "Graduate student",
+    "turnaround": "https://raw.githubusercontent.com/ibloud/character-training/main/grad-student-turnaround.jpg",
+    "status": "Existing costume concept; legacy heading is not a renaming",
+    "identity": "Separate from PIXIE; approved paired portrait remains identity authority"
+  },
+  "incomplete_assets": [
+    "PIXIE expression sheet: ungenerated draft",
+    "Graduate-student expression sheet: ungenerated draft",
+    "Shared interaction sheet: ungenerated draft",
+    "Continuity sheet: draft",
+    "Narrative hero scene: unapproved variation",
+    "Voice/casting: open"
+  ]
 }
