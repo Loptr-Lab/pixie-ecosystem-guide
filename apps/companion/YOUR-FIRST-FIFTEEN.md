@@ -10,6 +10,11 @@ The fifteen minutes belong to the visitor. Offer one useful action for their own
 3. Let them choose **Do it now / Schedule it / Make it smaller / Skip**. Do it now opens instructions or a private draft; it does not send or commit an external action. Do not start an automatic countdown. Treat “I did it” as visitor-reported unless the result is independently verified.
 4. Schedule it offers an editable proposed time and title, and clearly says where it will go. Confirm before any calendar write. If a calendar capability is unavailable or disconnected, show that and offer copyable reminder details; do not report a booking. Saving into an account stays explicit and uses only existing authorized workspace boundaries. Skipping needs no reason.
 
+## 2027 invitation: Start with 15. Schedule 5.
+Start with one action that fits within fifteen minutes. At the end, reflect back what actually changed, without promising a mood or an outcome. “You made a difference” should name the concrete change, even if it helped only the visitor.
+
+Offer **Schedule a 5-minute follow-up** as an optional next choice, distinct from **Schedule the 15-minute task** before starting. The visitor chooses when; this means five minutes of follow-up, not a notification five minutes from now. For example: check whether the receipt is findable, listen back to the saved clip, or look for a reply to the request. If nothing was sent, offer to revisit the draft, not to check a nonexistent reply. **Done for today** is equally prominent. No automatic reminder, recurring schedule, streak, signup, or obligation. Apply the same explicit calendar confirmation and disconnected fallback as the first card.
+
 ## Example cards
 - Personal: Pick one receipt, give it a date and useful name, and move it to the folder you already use. Done when you can find it again.
 - Creative: Record one 15-second sketch on the phone or iPad you already have. Save it with a title and one choice you made. No upload or portfolio review.
