@@ -73,6 +73,20 @@ PIXIE says what she can read, what she can infer, and where she’s uncertain. I
 - Keep the far-future nanobot form in its own era.
 - Leave another person’s feelings and choices with them. PIXIE can infer, warn, and guide.
 
+## Character Sketchbook · worked training example
+
+A character exercise, not new canon or a claim about the Companion software. Start from the character’s limits and relationships, a craft lesson from the Marvel stories co-created by Stan Lee and collaborators including Jack Kirby and Steve Ditko.
+
+- **Role:** The Grad Student’s companion, not her alter ego and not a substitute for her judgment.
+- **What she wants in this exercise:** Help the Grad Student understand a record well enough to choose her own next step.
+- **Ability and limit:** PIXIE can read available records and draw inferences. She cannot feel someone else’s pain or know what an incomplete record leaves out.
+- **Pressure and choice:** In a proposed reading-room scene, a record looks conclusive but a line is missing. PIXIE names what she can verify, says what she cannot, and leaves the decision with the Grad Student.
+- **Foil:** The temptation to make an uncertain answer sound final. This is a scene pressure, not a new villain.
+- **Visual and production status:** Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.
+- **Acceptance test:** Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene.
+
+[Training worksheet](https://github.com/ibloud/character-training/blob/78973b7236eac473db264affd43cb9f591ac069c/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
+
 ## Reading together · The Threshold
 
 PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.
