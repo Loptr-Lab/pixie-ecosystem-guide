@@ -99,7 +99,7 @@ AI-assisted pencil-style training mock-up; not archival art, final likeness, or 
 
 [Historical process: Walt Disney Animation Studios](https://www.disneyanimation.com/process/hand-drawn-animation/)
 
-[Training worksheet](https://github.com/ibloud/character-training/blob/78973b7236eac473db264affd43cb9f591ac069c/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
+[Training worksheet](https://github.com/ibloud/character-training/blob/0fd65eba89bdf80bdd5801305bbc7f32721311b9/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
 
 ## Reading together · The Threshold
 
