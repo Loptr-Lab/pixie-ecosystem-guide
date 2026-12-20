@@ -85,6 +85,20 @@ A character exercise, not new canon or a claim about the Companion software. Sta
 - **Visual and production status:** Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.
 - **Acceptance test:** Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene.
 
+### From pencil to performance
+
+Traditional hand-drawn animation develops readable poses in rough drawings before a cleanup pass makes them consistent. These three panels are planning thumbnails, not consecutive animation frames or a finished pencil test.
+
+![Three pencil panels: the Grad Student sits left, PIXIE right. PIXIE reads a record, shows its torn edge, then waits while the student reaches for it.](./assets/pixie-sketchbook-pencil-study.webp)
+
+AI-assisted pencil-style training mock-up; not archival art, final likeness, or canon.
+
+1. Block the poses. Keep the Grad Student on the left and PIXIE on the right at the same table.
+2. Show what is missing. PIXIE angles the torn record toward the Grad Student.
+3. Show who acts. PIXIE waits while the Grad Student reaches for the record herself.
+
+[Historical process: Walt Disney Animation Studios](https://www.disneyanimation.com/process/hand-drawn-animation/)
+
 [Training worksheet](https://github.com/ibloud/character-training/blob/78973b7236eac473db264affd43cb9f591ac069c/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
 
 ## Reading together · The Threshold

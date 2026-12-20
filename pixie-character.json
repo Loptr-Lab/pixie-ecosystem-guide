@@ -14,6 +14,18 @@
       "Visual and production status": "Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.",
       "Acceptance test": "Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene."
     },
+    "pencilStudy": {
+      "status": "AI-assisted pencil-style training mock-up; not archival art, final likeness, or canon.",
+      "alt": "Three pencil panels: the Grad Student sits left, PIXIE right. PIXIE reads a record, shows its torn edge, then waits while the student reaches for it.",
+      "beats": [
+        "Block the poses. Keep the Grad Student on the left and PIXIE on the right at the same table.",
+        "Show what is missing. PIXIE angles the torn record toward the Grad Student.",
+        "Show who acts. PIXIE waits while the Grad Student reaches for the record herself."
+      ],
+      "context": "Traditional hand-drawn animation develops readable poses in rough drawings before a cleanup pass makes them consistent. These three panels are planning thumbnails, not consecutive animation frames or a finished pencil test.",
+      "source": "https://www.disneyanimation.com/process/hand-drawn-animation/",
+      "image": "./assets/pixie-sketchbook-pencil-study.webp"
+    },
     "trainingWorksheet": "https://github.com/ibloud/character-training/blob/78973b7236eac473db264affd43cb9f591ac069c/CHARACTER-SKETCHBOOK.md",
     "comicsContext": "https://www.si.edu/spotlight/superheroes"
   },
