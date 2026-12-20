@@ -2,6 +2,21 @@
   "name": "PIXIE",
   "status": "Draft for review",
   "identity": "PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.",
+  "characterSketchbook": {
+    "status": "Training exercise only; not new canon",
+    "framing": "A character exercise, not new canon or a claim about the Companion software. Start from the character’s limits and relationships, a craft lesson from the Marvel stories co-created by Stan Lee and collaborators including Jack Kirby and Steve Ditko.",
+    "fields": {
+      "Role": "The Grad Student’s companion, not her alter ego and not a substitute for her judgment.",
+      "What she wants in this exercise": "Help the Grad Student understand a record well enough to choose her own next step.",
+      "Ability and limit": "PIXIE can read available records and draw inferences. She cannot feel someone else’s pain or know what an incomplete record leaves out.",
+      "Pressure and choice": "In a proposed reading-room scene, a record looks conclusive but a line is missing. PIXIE names what she can verify, says what she cannot, and leaves the decision with the Grad Student.",
+      "Foil": "The temptation to make an uncertain answer sound final. This is a scene pressure, not a new villain.",
+      "Visual and production status": "Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.",
+      "Acceptance test": "Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene."
+    },
+    "trainingWorksheet": "https://github.com/ibloud/character-training/blob/78973b7236eac473db264affd43cb9f591ac069c/CHARACTER-SKETCHBOOK.md",
+    "comicsContext": "https://www.si.edu/spotlight/superheroes"
+  },
   "constants": {
     "Presence": "The sigil tells you PIXIE is there. Its design takes on the style of the era and can appear as a small detail, like jewelry or an interface icon.",
     "Human likeness": "Use PIXIE on the right of the approved paired portrait. Keep her warm brown skin, dark eyes, tightly curled black hair, full lips, and broad natural nose.",
