@@ -21,9 +21,12 @@ test('Made-Sick source mirrors remain pinned; updates require owning-source revi
 
 test('Story Finder discovery preserves evidence-review gate and private workspace boundary',async()=>{
  const list={jsonrpc:'2.0',id:2,method:'tools/list',params:{}};
- assert.equal((await handleRpc(list,false,fake)).status,401);
+ // Dispatcher schema discovery is separate from protected invocation.
+ assert.equal((await handleRpc(list,false,()=>{throw Error('Discovery must not fetch');})).status,200);
+ const denied=await handleRpc({jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'search_public_stories',arguments:{account:'ibloud.xyz'}}},false,()=>{throw Error('Unauthenticated invocation must not fetch');});
+ assert.equal(denied.status,401);
  const tools=(await handleRpc(list,true,fake)).body.result.tools;
  for(const name of ['resolve_story_account','search_public_stories','prepare_story_ledger'])assert.equal(tools.filter(t=>t.name===name&&t.annotations.readOnlyHint===true).length,1);
  assert.ok(tools.find(t=>t.name==='check_task_action').inputSchema.properties.evidence_review_json);
- await assert.rejects(runTool('workspace_list',{},fake),/Private creator workspace|Unexpected field|Missing field|Unknown tool/);
+ await assert.rejects(runTool('workspace_list',{},fake),/Private creator workspace is unavailable in this adapter/);
 });
