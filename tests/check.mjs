@@ -129,3 +129,18 @@ assert.ok(!css.includes('!important'), 'Resolve shared design conflicts at their
 if (existsSync(new URL('../public/src/styles.css', import.meta.url))) {
   assert.equal(readFileSync(new URL('../public/src/styles.css', import.meta.url), 'utf8'), css, 'Guide build must copy the authoritative stylesheet exactly.');
 }
+
+// Character sketchbook is a training mock-up, not a new identity or canon source.
+const sketchKit=JSON.parse(readFileSync(new URL('../pixie-character.json',import.meta.url),'utf8')).characterSketchbook;
+const sketchHtml=readFileSync(new URL('../pixie-character.html',import.meta.url),'utf8');
+const sketchMd=readFileSync(new URL('../pixie-character.md',import.meta.url),'utf8');
+assert.equal(sketchKit.status,'Training exercise only; not new canon');
+assert.match(sketchKit.pencilStudy.status,/not archival art, final likeness, or canon/);
+assert.ok(sketchHtml.includes('id="character-sketchbook"') && sketchMd.includes('Character Sketchbook'));
+assert.ok(sketchHtml.includes(sketchKit.pencilStudy.alt) && sketchMd.includes(sketchKit.pencilStudy.alt),'Descriptive text must stay synchronized.');
+assert.ok(buildSource.includes('pixie-sketchbook-pencil-study.webp'));
+const sketchSource=new URL('../assets/pixie-sketchbook-pencil-study.webp',import.meta.url);
+assert.ok(existsSync(sketchSource));
+if (existsSync(outputRoot)) {
+ assert.equal(readFileSync(new URL('assets/pixie-sketchbook-pencil-study.webp',outputRoot)).compare(readFileSync(sketchSource)),0,'Package the actual existing training image without alteration.');
+}
