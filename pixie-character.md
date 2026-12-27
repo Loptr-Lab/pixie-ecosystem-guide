@@ -2,7 +2,22 @@
 
 Draft for review. Claudia.gallery is a presentation-format reference only, not canon.
 
-PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.
+PIXIE is the ethereal companion of Death’s daughter, presented here with the philosophy graduate student. She guides without taking over. The student builds a desktop interface, then a mobile one, and later restores PIXIE as the motorcycle she rebuilds from wreckage. PIXIE herself becomes the motorcycle; the nanobot manifestation belongs to a much later era.
+
+## Story continuity and production roles
+
+PIXIE is associated with Akasha, the element of space. Mortis assists Death; PIXIE assists Death’s daughter. The fictional lab is the setting through which she reaches paternal wisdom, not proof of parentage. The Neo-Victorian Lady Violet lineage and later forensic examiner are distinct story contexts. The Outrider is Violet’s jacket; PIXIE is the motorcycle. Do not infer new transformations or merge the characters.
+
+Development shorthand: PIXIE is the floppy disk, the keeper of the creator’s brief and sources; Johnson is the Zip drive, supporting production and teaching. PIXIE carries a client-approved brief and source/credit record to Creator OS; Johnson helps teach or produce from it. These are distinct roles and intended handoffs, not a claim of automatic software integration.
+
+- [Violet’s story lineage and right to live](https://violet.daddyslittlemortis.com/story/right-to-live.html)
+- [50 Ways to Leave Another — producer pathway](https://50ways.loptrlab.com/START-HERE.html)
+- [PIXIE Creator OS — creator workflow](https://ceo.loptrlab.com/pixie-creator-os/)
+- [Johnson — music-production tutor](https://ceo.loptrlab.com/inpatient-corridors-review/johnson/)
+
+## Akasha and character music
+
+The [existing 30-second trailer](https://pixie.loptrlab.com/pixie-character.html#akasha-trailer) uses Three-Note motif. Violet’s [Rapid Fire Regret (Suno reference)](https://suno.com/s/FypHWFpJzxr1IkyR) is a separate cue; the current trailer does not contain it. [Story Lab music-supervision brief](https://mreazy.loptrlab.com/#character-themes) describes their intended interplay and requires exact recordings, consent and rights before new synchronization or commercial use.
 
 ## The constants
 
@@ -61,7 +76,7 @@ PIXIE in the far future, with luminous particles dispersing at the edges of a bl
 
 ## Voice and manner
 
-PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. Her speaking voice is still open. [Incident Review](https://pixie.pckt.blog/pixie-incident-review-r417uz7)
+PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. An early synthetic speaking-voice prototype now exists: clear retro intergalactic AM-radio delivery. The final performance voice and casting remain open. [Incident Review](https://pixie.pckt.blog/pixie-incident-review-r417uz7) · [Hear PIXIE’s captioned Mayhem On Air prototype and transcript](https://ceo.loptrlab.com/ecosystem/#welcome-to-loptr-lab).
 
 ## Character guardrails
 
@@ -82,7 +97,7 @@ A character exercise, not new canon or a claim about the Companion software. Sta
 - **Ability and limit:** PIXIE can read available records and draw inferences. She cannot feel someone else’s pain or know what an incomplete record leaves out.
 - **Pressure and choice:** In a proposed reading-room scene, a record looks conclusive but a line is missing. PIXIE names what she can verify, says what she cannot, and leaves the decision with the Grad Student.
 - **Foil:** The temptation to make an uncertain answer sound final. This is a scene pressure, not a new villain.
-- **Visual and production status:** Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.
+- **Visual and production status:** Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. An early radio-voice prototype exists; final casting and a finished rig are not approved by this exercise.
 - **Acceptance test:** Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene.
 
 ### From pencil to performance
@@ -99,18 +114,20 @@ AI-assisted pencil-style training mock-up; not archival art, final likeness, or 
 
 [Historical process: Walt Disney Animation Studios](https://www.disneyanimation.com/process/hand-drawn-animation/)
 
-[Training worksheet](https://github.com/ibloud/character-training/blob/48228d562856bfdbdc11d6a733e9a59d2e340112/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
+[Practice reading into character performance](https://ceo.loptrlab.com/character-training/practice.html) · [Training worksheet (GitHub source)](https://github.com/ibloud/character-training/blob/48228d562856bfdbdc11d6a733e9a59d2e340112/CHARACTER-SKETCHBOOK.md) · [Smithsonian comics context](https://www.si.edu/spotlight/superheroes)
 
 ## Reading together · The Threshold
 
 PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.
 
-- [The Threshold reading list](https://loptr-lab.github.io/training/threshold.html)
-- [Reading-circle handbook](https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md)
+- [The Threshold reading list](https://loptrlab.com/training/threshold.html#reading-list)
+- [Join the reading circle](https://loptrlab.com/training/threshold.html#book-club)
+- [Maintainer handbook (GitHub source)](https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md)
 - [MyBibliotheca](https://mybibliotheca.org/) is an optional personal reading tracker recommended in the handbook. It runs independently of the circle.
 
 ## Resources and rights
 
+- [Producer development package](https://ceo.loptrlab.com/character-training/producer.html)
 - [Character training source](https://github.com/ibloud/character-training)
 
 The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.
@@ -128,4 +145,4 @@ Future direction: slower time-distorted movement, camera following the particle 
 
 ## Working-kit completion and honest gaps
 
-Existing references and first cinematic are assembled here; this is the single character-kit destination, not a finished production model/rig. Ungenerated: PIXIE expression sheet, graduate-student expression sheet, shared interaction sheet. Continuity sheet remains draft; hero scene remains unapproved variation. Voice/casting open. Clean original exports and exact credit transactions unresolved. No new generation or purchase made. [Prompt/results and credit evidence](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md).
+Existing references and first cinematic are assembled here; this is the single character-kit destination, not a finished production model/rig. Ungenerated: PIXIE expression sheet, graduate-student expression sheet, shared interaction sheet. Continuity sheet remains draft; hero scene remains unapproved variation. Early radio-voice prototype exists; final voice/casting remain open. Clean original exports and exact credit transactions unresolved. No new generation or purchase made. [Prompt/results and credit evidence](https://github.com/ibloud/character-training/blob/e5405fc656f1bcef240b0572e91d707bc53067ab/PIXIE-transformation-study-2026-12-15.md).
