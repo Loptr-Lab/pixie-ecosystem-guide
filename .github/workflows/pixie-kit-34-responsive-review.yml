@@ -11,14 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 50b2d77b7da24afdb6ce15de6cb0273dc161236d
+          ref: d7cb90c7288916a21c868602774569a685c9abe9
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Exact revision build and checks
         run: |
-          test "$(git rev-parse HEAD)" = 50b2d77b7da24afdb6ce15de6cb0273dc161236d
+          test "$(git rev-parse HEAD)" = d7cb90c7288916a21c868602774569a685c9abe9
           npm run build
           npm run check
       - name: Install test-only Chromium
@@ -50,7 +50,12 @@ jobs:
                           else:r.continue_()
                       page.route('**/*',route)
                       page.goto(origin+'/pixie-character.html#pencil-study',wait_until='domcontentloaded')
-                      if scale==200:page.add_style_tag(content='html { font-size: 200% !important; }')
+                      if scale==200:
+                          page.evaluate("""() => {
+                            const nodes=[...document.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,a,button,figcaption,summary')];
+                            const sizes=nodes.map(n=>parseFloat(getComputedStyle(n).fontSize));
+                            nodes.forEach((n,i)=>n.style.setProperty('font-size',(sizes[i]*2)+'px','important'));
+                          }""")
                       fig=page.locator('.kit-pencil-visual')
                       fig.scroll_into_view_if_needed()
                       page.wait_for_function("document.querySelector('.kit-pencil-visual img').complete && document.querySelector('.kit-pencil-visual img').naturalWidth>0",timeout=15000)
@@ -58,9 +63,14 @@ jobs:
                         const grid=document.querySelector('.kit-pencil-grid'), fig=grid.querySelector('figure'), img=fig.querySelector('img');
                         const nav=[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash);
                         const links=[...grid.querySelectorAll('a')].map(a=>a.getBoundingClientRect()).filter(r=>r.left < -1 || r.right > innerWidth+1);
-                        return {width:innerWidth, doc:document.documentElement.scrollWidth,grid:grid.getBoundingClientRect().width,content:grid.scrollWidth,columns:getComputedStyle(grid).gridTemplateColumns, imageWidth:img.getBoundingClientRect().width,imgNatural:img.naturalWidth,brokenAnchors:nav,overflowLinks:links.length,stylesheetCount:document.querySelectorAll('link[rel=stylesheet]').length,club:document.querySelector('#threshold a[href*="#book-club"]').getAttribute('href'),fullSize:fig.querySelector('a').getAttribute('href')};
+                        return {width:innerWidth, doc:document.documentElement.scrollWidth,grid:grid.getBoundingClientRect().width,content:grid.scrollWidth,columns:getComputedStyle(grid).gridTemplateColumns, imageWidth:img.getBoundingClientRect().width,imgNatural:img.naturalWidth,brokenAnchors:nav,overflowLinks:links.length,stylesheetCount:document.querySelectorAll('link[rel=stylesheet]').length,
+                        cuePlayers:[...document.querySelectorAll('.kit-suno-player')].map(e=>({src:e.getAttribute('src'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})),
+                        trailerAligned:(()=>{const v=document.querySelector('.kit-akasha-trailer video').getBoundingClientRect(),a=document.querySelector('#akasha').getBoundingClientRect();return Math.abs((v.left+v.right)/2-(a.left+a.right)/2)<2})(),
+                        readingFont:getComputedStyle(grid.querySelector('p')).fontSize,
+                        club:document.querySelector('#threshold a[href*="#book-club"]').getAttribute('href'),fullSize:fig.querySelector('a').getAttribute('href')};
                       }""")
                       page.locator('.kit-pencil-grid').screenshot(path=f'/tmp/pixie34-screens/{width}-{scale}.png')
+                      page.locator('.kit-akasha-trailer').screenshot(path=f'/tmp/pixie34-screens/trailer-{width}-{scale}.png')
                       print(f'CHECK {width}px {scale}%: {stats}',flush=True)
                       if stats['doc']>width+2 or stats['content']>stats['grid']+2 or stats['brokenAnchors'] or stats['overflowLinks'] or stats['stylesheetCount']!=1:
                           errors.append((width,scale,stats))
@@ -68,6 +78,8 @@ jobs:
                           errors.append((width,scale,'nonstacked pencil layout'))
                       if width==1366 and scale==100 and len(stats['columns'].split())!=2:
                           errors.append((width,scale,'pencil layout not two columns'))
+                      if len(stats['cuePlayers'])!=2 or any(p['left']<-1 or p['right']>width+1 or p['width']<120 for p in stats['cuePlayers']) or not stats['trailerAligned']:
+                          errors.append((width,scale,'player or centered trailer',stats))
                       if stats['club']!='https://loptrlab.com/training/threshold.html#book-club' or stats['fullSize']!='./assets/pixie-sketchbook-pencil-study.webp':
                           errors.append((width,scale,'link mismatch'))
                       page.close()
