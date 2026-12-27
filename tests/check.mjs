@@ -144,3 +144,13 @@ assert.ok(existsSync(sketchSource));
 if (existsSync(outputRoot)) {
  assert.equal(readFileSync(new URL('assets/pixie-sketchbook-pencil-study.webp',outputRoot)).compare(readFileSync(sketchSource)),0,'Package the actual existing training image without alteration.');
 }
+
+// Character-kit public entry points and synchronized cue status.
+const kit=JSON.parse(readFileSync(new URL('../pixie-character.json',import.meta.url),'utf8'));
+for (const url of [kit.book_club.reader,kit.book_club.reading_circle,kit.voice.prototype,kit.character_music.supervision,kit.character_music.violet_theme_reference,kit.characterSketchbook.practicePage,kit.producer_package,...kit.story_continuity.links.map(link=>link.url)]) {
+  assert.ok(sketchHtml.includes(url), 'Character kit HTML missing '+url);
+  assert.ok(sketchMd.includes(url), 'Character kit Markdown missing '+url);
+}
+assert.match(kit.character_music.status,/not in the existing trailer/);
+assert.ok(sketchHtml.includes('kit-pencil-grid') && sketchHtml.includes('View the full-size three-panel drawing'));
+assert.ok(css.includes('kit-pencil-grid') && css.includes('min-width: 52rem'),'Keep compact, mobile-stacked pencil layout.');
