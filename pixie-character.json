@@ -217,6 +217,10 @@
     "violet_theme": "Rapid Fire Regret",
     "violet_theme_reference": "https://suno.com/s/FypHWFpJzxr1IkyR",
     "status": "Violet’s theme is a separate reference and is not in the existing trailer. Combined cue requires source audio, consent and rights review.",
-    "supervision": "https://mreazy.loptrlab.com/#character-themes"
+    "supervision": "https://mreazy.loptrlab.com/#character-themes",
+    "violet_embed": "https://suno.com/embed/02322e69-d86c-493e-89e4-00ad8c809f41",
+    "pixie_motif_reference": "https://suno.com/s/H7RsYAFOcQLZRMM7",
+    "pixie_motif_embed": "https://suno.com/embed/9d48a224-a80a-44a0-8545-d8dde95885bd",
+    "pixie_motif_status": "Provider title verified; exact take used in existing trailer not independently established."
   }
 }

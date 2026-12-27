@@ -17,7 +17,7 @@ Development shorthand: PIXIE is the floppy disk, the keeper of the creator’s b
 
 ## Akasha and character music
 
-The [existing 30-second trailer](https://pixie.loptrlab.com/pixie-character.html#akasha-trailer) uses Three-Note motif. Violet’s [Rapid Fire Regret (Suno reference)](https://suno.com/s/FypHWFpJzxr1IkyR) is a separate cue; the current trailer does not contain it. [Story Lab music-supervision brief](https://mreazy.loptrlab.com/#character-themes) describes their intended interplay and requires exact recordings, consent and rights before new synchronization or commercial use.
+The [existing 30-second trailer](https://pixie.loptrlab.com/pixie-character.html#akasha-trailer) uses Three-Note motif. Violet’s [Rapid Fire Regret (Suno reference)](https://suno.com/s/FypHWFpJzxr1IkyR) ([provider player](https://suno.com/embed/02322e69-d86c-493e-89e4-00ad8c809f41)) is a separate cue; the current trailer does not contain it. [PIXIE’s Three-Note motif (Suno reference)](https://suno.com/s/H7RsYAFOcQLZRMM7) ([provider player](https://suno.com/embed/9d48a224-a80a-44a0-8545-d8dde95885bd)) is the identified motif; the specific take used in the trailer remains unconfirmed. [Story Lab music-supervision brief](https://mreazy.loptrlab.com/#character-themes) describes their intended interplay and requires exact recordings, consent and rights before new synchronization or commercial use.
 
 ## The constants
 

@@ -154,3 +154,9 @@ for (const url of [kit.book_club.reader,kit.book_club.reading_circle,kit.voice.p
 assert.match(kit.character_music.status,/not in the existing trailer/);
 assert.ok(sketchHtml.includes('kit-pencil-grid') && sketchHtml.includes('View the full-size three-panel drawing'));
 assert.ok(css.includes('kit-pencil-grid') && css.includes('min-width: 52rem'),'Keep compact, mobile-stacked pencil layout.');
+
+for (const url of [kit.character_music.violet_embed,kit.character_music.pixie_motif_reference,kit.character_music.pixie_motif_embed]) {
+  assert.ok(sketchHtml.includes(url) && sketchMd.includes(url), 'Keep provider players and references in sync.');
+}
+assert.equal((sketchHtml.match(/class="kit-suno-player"/g) || []).length,2);
+assert.ok(sketchHtml.includes('class="kit-akasha-trailer"') && css.includes('kit-akasha-trailer'),'Center existing Akasha trailer in the shared stylesheet.');
