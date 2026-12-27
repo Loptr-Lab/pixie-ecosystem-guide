@@ -1,0 +1,84 @@
+name: "PIXIE Kit #34 isolated responsive review"
+on:
+  push:
+    branches: [qa/pixie-kit-34-layout]
+permissions:
+  contents: read
+jobs:
+  responsive-review:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 50b2d77b7da24afdb6ce15de6cb0273dc161236d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact revision build and checks
+        run: |
+          test "$(git rev-parse HEAD)" = 50b2d77b7da24afdb6ce15de6cb0273dc161236d
+          npm run build
+          npm run check
+      - name: Install test-only Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify pencil study, navigation and narrow-screen reading
+        run: |
+          mkdir -p /tmp/pixie34-screens
+          python - <<'PY'
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+          from playwright.sync_api import sync_playwright
+          server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory='public'))
+          Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          errors=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (320,390,768,1366):
+                  for scale in (100,200):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      def route(r):
+                          req=r.request
+                          # Public user-owned images only; no music, video playback, or external services.
+                          if req.resource_type=='media' or (not req.url.startswith(origin) and not req.url.startswith('https://raw.githubusercontent.com/ibloud/character-training/')):
+                              r.abort()
+                          else:r.continue_()
+                      page.route('**/*',route)
+                      page.goto(origin+'/pixie-character.html#pencil-study',wait_until='domcontentloaded')
+                      if scale==200:page.add_style_tag(content='html { font-size: 200% !important; }')
+                      fig=page.locator('.kit-pencil-visual')
+                      fig.scroll_into_view_if_needed()
+                      page.wait_for_function("document.querySelector('.kit-pencil-visual img').complete && document.querySelector('.kit-pencil-visual img').naturalWidth>0",timeout=15000)
+                      stats=page.evaluate("""() => {
+                        const grid=document.querySelector('.kit-pencil-grid'), fig=grid.querySelector('figure'), img=fig.querySelector('img');
+                        const nav=[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash);
+                        const links=[...grid.querySelectorAll('a')].map(a=>a.getBoundingClientRect()).filter(r=>r.left < -1 || r.right > innerWidth+1);
+                        return {width:innerWidth, doc:document.documentElement.scrollWidth,grid:grid.getBoundingClientRect().width,content:grid.scrollWidth,columns:getComputedStyle(grid).gridTemplateColumns, imageWidth:img.getBoundingClientRect().width,imgNatural:img.naturalWidth,brokenAnchors:nav,overflowLinks:links.length,stylesheetCount:document.querySelectorAll('link[rel=stylesheet]').length,club:document.querySelector('#threshold a[href*="#book-club"]').getAttribute('href'),fullSize:fig.querySelector('a').getAttribute('href')};
+                      }""")
+                      page.locator('.kit-pencil-grid').screenshot(path=f'/tmp/pixie34-screens/{width}-{scale}.png')
+                      print(f'CHECK {width}px {scale}%: {stats}',flush=True)
+                      if stats['doc']>width+2 or stats['content']>stats['grid']+2 or stats['brokenAnchors'] or stats['overflowLinks'] or stats['stylesheetCount']!=1:
+                          errors.append((width,scale,stats))
+                      if width<=390 and len(stats['columns'].split())!=1:
+                          errors.append((width,scale,'nonstacked pencil layout'))
+                      if width==1366 and scale==100 and len(stats['columns'].split())!=2:
+                          errors.append((width,scale,'pencil layout not two columns'))
+                      if stats['club']!='https://loptrlab.com/training/threshold.html#book-club' or stats['fullSize']!='./assets/pixie-sketchbook-pencil-study.webp':
+                          errors.append((width,scale,'link mismatch'))
+                      page.close()
+              browser.close()
+          server.shutdown()
+          if errors:raise AssertionError(errors)
+          print('PASS 8 responsive configurations; pencil illustration and public reading-circle links verified')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixie34-responsive-screens
+          path: /tmp/pixie34-screens
+          retention-days: 1
