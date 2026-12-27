@@ -1,7 +1,7 @@
 {
   "name": "PIXIE",
   "status": "Draft for review",
-  "identity": "PIXIE is the graduate student’s ethereal companion. The student builds a desktop interface, then a mobile one, and later brings PIXIE into the motorcycle she builds from wreckage. PIXIE herself becomes the motorcycle. A nanobot manifestation belongs to a much later era.",
+  "identity": "PIXIE is the ethereal companion of Death’s daughter, presented here with the philosophy graduate student. She guides without taking over. The student builds a desktop interface, then a mobile one, and later restores PIXIE as the motorcycle she rebuilds from wreckage. PIXIE herself becomes the motorcycle; the nanobot manifestation belongs to a much later era.",
   "characterSketchbook": {
     "status": "Training exercise only; not new canon",
     "framing": "A character exercise, not new canon or a claim about the Companion software. Start from the character’s limits and relationships, a craft lesson from the Marvel stories co-created by Stan Lee and collaborators including Jack Kirby and Steve Ditko.",
@@ -11,7 +11,7 @@
       "Ability and limit": "PIXIE can read available records and draw inferences. She cannot feel someone else’s pain or know what an incomplete record leaves out.",
       "Pressure and choice": "In a proposed reading-room scene, a record looks conclusive but a line is missing. PIXIE names what she can verify, says what she cannot, and leaves the decision with the Grad Student.",
       "Foil": "The temptation to make an uncertain answer sound final. This is a scene pressure, not a new villain.",
-      "Visual and production status": "Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. Voice, casting, and a finished rig are not approved by this exercise.",
+      "Visual and production status": "Approved: PIXIE is on the right in the paired portrait. Concepts stay concepts; the far-future nanobot manifestation belongs to its own era. The Grad Student wears the Outrider; PIXIE becomes the motorcycle. An early radio-voice prototype exists; final casting and a finished rig are not approved by this exercise.",
       "Acceptance test": "Ask a cold reader who chose what to do next, and what was still unknown. The answers should be clear in text alone. If PIXIE made the decision, revise the scene."
     },
     "pencilStudy": {
@@ -27,7 +27,8 @@
       "image": "./assets/pixie-sketchbook-pencil-study.webp"
     },
     "trainingWorksheet": "https://github.com/ibloud/character-training/blob/48228d562856bfdbdc11d6a733e9a59d2e340112/CHARACTER-SKETCHBOOK.md",
-    "comicsContext": "https://www.si.edu/spotlight/superheroes"
+    "comicsContext": "https://www.si.edu/spotlight/superheroes",
+    "practicePage": "https://ceo.loptrlab.com/character-training/practice.html"
   },
   "constants": {
     "Presence": "The sigil tells you PIXIE is there. Its design takes on the style of the era and can appear as a small detail, like jewelry or an interface icon.",
@@ -93,9 +94,10 @@
     }
   ],
   "voice": {
-    "status": "open",
-    "writing": "PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. Her speaking voice is still open.",
-    "source": "https://pixie.pckt.blog/pixie-incident-review-r417uz7"
+    "status": "Prototype exists; final performance voice and casting open",
+    "writing": "PIXIE says what she can read, what she can infer, and where she’s uncertain. In the Incident Review, she explains tissue integration and warns that separation might hurt. An early synthetic speaking-voice prototype now exists: clear retro intergalactic AM-radio delivery. The final performance voice and casting remain open.",
+    "source": "https://pixie.pckt.blog/pixie-incident-review-r417uz7",
+    "prototype": "https://ceo.loptrlab.com/ecosystem/#welcome-to-loptr-lab"
   },
   "guardrails": [
     "Keep the human likeness anchored to the approved portrait.",
@@ -108,14 +110,16 @@
   ],
   "book_club": {
     "name": "The Threshold",
-    "reader": "https://loptr-lab.github.io/training/threshold.html",
+    "reader": "https://loptrlab.com/training/threshold.html#reading-list",
     "handbook": "https://github.com/Loptr-Lab/training/blob/main/THRESHOLD_BOOK_CLUB.md",
     "context": "PIXIE and the graduate student are shown reading together in the approved portrait. The Threshold is Loptr Lab’s reader-facing reading circle, with a reading list and optional discussion.",
     "optional_personal_tracker": {
       "name": "MyBibliotheca",
       "url": "https://mybibliotheca.org/",
       "note": "MyBibliotheca is an optional personal reading tracker recommended in The Threshold handbook. It runs independently of the circle."
-    }
+    },
+    "reading_circle": "https://loptrlab.com/training/threshold.html#book-club",
+    "handbook_role": "Maintainer source, not the reader-facing club"
   },
   "rights": "The source character-training repository lists no reuse license. Artwork and story rights remain with their respective holders.",
   "prompt_references": {
@@ -182,6 +186,41 @@
     "Shared interaction sheet: ungenerated draft",
     "Continuity sheet: draft",
     "Narrative hero scene: unapproved variation",
-    "Voice/casting: open"
-  ]
+    "Final voice/casting: open; early radio prototype exists"
+  ],
+  "producer_package": "https://ceo.loptrlab.com/character-training/producer.html",
+  "story_continuity": {
+    "description": "PIXIE is associated with Akasha, the element of space. Mortis assists Death; PIXIE assists Death’s daughter. The fictional lab is the setting through which she reaches paternal wisdom, not proof of parentage. The Neo-Victorian Lady Violet lineage and later forensic examiner are distinct story contexts. The Outrider is Violet’s jacket; PIXIE is the motorcycle. Do not infer new transformations or merge the characters.",
+    "production_roles": "Development shorthand: PIXIE is the floppy disk, the keeper of the creator’s brief and sources; Johnson is the Zip drive, supporting production and teaching. PIXIE carries a client-approved brief and source/credit record to Creator OS; Johnson helps teach or produce from it. These are distinct roles and intended handoffs, not a claim of automatic software integration.",
+    "links": [
+      {
+        "label": "Violet’s story lineage and right to live",
+        "url": "https://violet.daddyslittlemortis.com/story/right-to-live.html"
+      },
+      {
+        "label": "50 Ways to Leave Another — producer pathway",
+        "url": "https://50ways.loptrlab.com/START-HERE.html"
+      },
+      {
+        "label": "PIXIE Creator OS — creator workflow",
+        "url": "https://ceo.loptrlab.com/pixie-creator-os/"
+      },
+      {
+        "label": "Johnson — music-production tutor",
+        "url": "https://ceo.loptrlab.com/inpatient-corridors-review/johnson/"
+      }
+    ]
+  },
+  "character_music": {
+    "akasha_trailer": "https://pixie.loptrlab.com/pixie-character.html#akasha-trailer",
+    "existing_cue": "Three-Note motif",
+    "violet_theme": "Rapid Fire Regret",
+    "violet_theme_reference": "https://suno.com/s/FypHWFpJzxr1IkyR",
+    "status": "Violet’s theme is a separate reference and is not in the existing trailer. Combined cue requires source audio, consent and rights review.",
+    "supervision": "https://mreazy.loptrlab.com/#character-themes",
+    "violet_embed": "https://suno.com/embed/02322e69-d86c-493e-89e4-00ad8c809f41",
+    "pixie_motif_reference": "https://suno.com/s/H7RsYAFOcQLZRMM7",
+    "pixie_motif_embed": "https://suno.com/embed/9d48a224-a80a-44a0-8545-d8dde95885bd",
+    "pixie_motif_status": "Provider title verified; exact take used in existing trailer not independently established."
+  }
 }

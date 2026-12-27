@@ -3519,3 +3519,60 @@ letter-spacing:-.035em;
 
 /* Existing character-kit review media: shared stylesheet, no page-local overrides. */
 .pixie-guide .ecosystem-visual video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9}
+
+
+/* Character kit only: compact three-panel pencil study beside the exercise. */
+:where(.pixie-guide) .kit-pencil-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+:where(.pixie-guide) .kit-pencil-grid > * { min-width: 0; }
+:where(.pixie-guide) .kit-pencil-visual {
+  width: 100%;
+  max-width: 27rem;
+  margin: 0 auto 1.5rem;
+}
+@media (min-width: 52rem) {
+  :where(.pixie-guide) .kit-pencil-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  :where(.pixie-guide) .kit-pencil-visual { justify-self: end; }
+}
+
+
+/* Character-kit trailer and provider players; never resize the source media. */
+:where(.pixie-guide) .kit-akasha-trailer {
+  margin: 1.5rem auto 2rem;
+  width: 100%;
+  max-width: 60rem;
+  text-align: center;
+}
+:where(.pixie-guide) .kit-akasha-trailer video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+}
+:where(.pixie-guide) .kit-theme-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+:where(.pixie-guide) .kit-theme-grid > * { min-width: 0; }
+:where(.pixie-guide) .kit-suno-player {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 240px;
+  border: 0;
+  border-radius: 12px;
+}
+@media (min-width: 52rem) {
+  :where(.pixie-guide) .kit-theme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
