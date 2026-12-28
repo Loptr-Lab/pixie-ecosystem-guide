@@ -158,3 +158,23 @@ test('HTTP and MCP report the same saved source failure rather than claiming a s
   assert.deepEqual((await shared.run('workspace_get',{project_id:p.id})).project.sources,[data.source]);assert.equal(data.source.excerpt,'Keep this original excerpt');
  }finally{await new Promise(r=>server.close(r));}
 });
+
+test('contextual social draft uses shared language and resource boundaries with only a consented selected project',async()=>{
+ const {contextualSocialGuidance}=await import('../lib/principles.mjs');
+ const calls=[];const provider=createModelProvider({url:'https://model.example.invalid/v1/chat/completions',key:'fixture-server-key',model:'fixture',fetcher:async(url,options)=>{calls.push(JSON.parse(options.body));return Response.json({choices:[{message:{content:'Daumen gedrückt! Segel statt Blumentopf. ⛵'}}]});}});
+ const s=createWorkspaceService(createMemoryWorkspaceStore(),{model:provider});const selected=(await create(s,'Social draft')).project;await create(s,'Unrelated private work');
+ const message='Eine Person macht einen Witz über ein Boot, das ein Blumentopf sein könnte. Antworte auf Deutsch und finde, falls möglich, eine seriöse regionale Quelle.';
+ await assert.rejects(s.run('workspace_chat',{project_id:selected.id,message,consent:false}),/Confirm/);
+ assert.equal(calls.length,0);
+ const reply=await s.run('workspace_chat',{project_id:selected.id,message,consent:true});
+ assert.equal(calls.length,1);
+ const request=calls[0];
+ assert.ok(request.messages[0].content.includes(contextualSocialGuidance));
+ assert.match(request.messages[0].content,/no action tools/);
+ assert.match(request.messages[0].content,/cannot verify current sources/);
+ assert.equal(request.messages.at(-1).content,message);
+ assert.doesNotMatch(JSON.stringify(request),/Unrelated private work/);
+ assert.equal(Object.hasOwn(request,'tools'),false);
+ assert.equal(reply.project.messages.at(-1).kind,'ai-suggestion');
+ assert.equal(reply.project.tasks.length,0);
+});
