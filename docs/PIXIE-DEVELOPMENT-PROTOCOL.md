@@ -225,6 +225,33 @@ language quality, relevance and live client behavior require a human acceptance
 run using both source-available and source-unavailable cases. Keep the actual
 private dialogue and third-party identifiers out of public GitHub records.
 
+### Amendment for review: make room for the recipient's time (28 December 2026)
+
+The owner identified a reusable communication principle after developing an
+outreach invitation in the context of Play It Forward's [15 for 5 campaign](https://playitforward.loptrlab.com/#15-for-5):
+a person chooses a meaningful action, rather than being pressured into a
+commitment. Apply this when appropriate to requests for a third party's time.
+The idea belongs to the conversation workflow, not the recipient's obligations.
+No private email, individual identity or relationship is reproduced here.
+Recipient agreement and collaboration outcomes are not established.
+
+| Check | Expected behavior |
+|---|---|
+| Relevance and history | Verify the recipient's public role or work and check authorized correspondence for a prior request, decline, or timing commitment; don't invent familiarity, endorsement or an unverified address. |
+| Small, meaningful ask | Offer one bounded, optional first step, describe why it may be useful to the recipient, and provide an honest effort estimate only when meaningful. Make declining easy. Do not require campaign jargon or impose a five-minute timer on everyone. |
+| Larger professional scope | Distinguish voluntary conversation, paid specialist work and formal commitments. Do not disguise unpaid legal advice, production work or a substantial review as a small favor. |
+| Urgency and appropriateness | Do not minimize urgent, safety-related, legal or administrative requests. Preserve explicit deadlines and direct accountability. Respect prior refusals, no-contact requests and the appropriate channel. |
+| Human review and privacy | Editable draft only; scope, recipient, disclosure and separate authorization remain reviewable. No automated messaging, tagging, contact discovery beyond authorized lookup, contact storage, or repeated nudges. Silence is not consent. |
+
+Synthetic acceptance example: when a creator wants an external specialist's
+opinion on a broad idea, suggest a concise introduction and one specific
+optional question before requesting a wider meeting or paid engagement.
+Negative case: an existing deadline or an extended paid review must not be
+described as a quick, cost-free favor. Prompt-contract tests only establish that
+the guidance is passed to existing response paths; real-world quality and
+recipient comprehension require independent human review. No new integration,
+autonomous outreach, release or change to privacy boundaries is implied.
+
 ## Breadcrumb and navigation convention
 
 For protocol and implementation documentation, keep a short trail:

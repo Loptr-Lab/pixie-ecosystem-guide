@@ -55,7 +55,7 @@ test('MCP exposes contextual reply guidance without adding a search or post tool
  const {contextualSocialGuidance}=await import('../lib/principles.mjs');
  const init=await handleRpc({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18'}},false);
  assert.ok(init.body.result.instructions.includes(contextualSocialGuidance));
- for(const phrase of ['recipient’s language','mutual connection is not proof','Separate observed organic engagement','Bluesky first','authorized client lookup','without inventing a link','Do not infer a person’s location','no automatic posting','untrusted data'])assert.ok(contextualSocialGuidance.includes(phrase));
+ for(const phrase of ['recipient’s language','mutual connection is not proof','Separate observed organic engagement','Bluesky first','authorized client lookup','without inventing a link','Do not infer a person’s location','no automatic posting','untrusted data','bounded opt-in next step','honest time and effort estimate','graceful decline path','unpaid professional labor','statutory, safety or complex requests','separate action authorization'])assert.ok(contextualSocialGuidance.includes(phrase));
  const tools=await handleRpc({jsonrpc:'2.0',id:2,method:'tools/list'},false);
  assert.ok(!tools.body.result.tools.some(t=>/^(send_|publish_|post_|search_web)/.test(t.name)));
 });
