@@ -19,6 +19,18 @@ guide repository. It is executable source, not a replacement guide or a released
 hosting migration. The guide's root application, build and Pages workflow remain
 separate and unchanged. Existing ChatGPT Site/App/plugin identities remain live.
 
+## Contextual conversation assistance
+
+The [observed multilingual social-assistance use case](../../docs/PIXIE-DEVELOPMENT-PROTOCOL.md#observed-use-case--a-little-more-useful-without-taking-over)
+grounds PIXIE's response guidance in a real user-requested drafting workflow.
+The MCP initialization guidance and optional consent-gated selected-project
+model share the language, tone, evidence, and draft-only boundaries in
+`lib/principles.mjs`. The model has no retrieval or action tools; a client must
+have authorized lookup capability to verify current resources. No automatic
+posting, third-party conversation capture, or new search/catalog is provided.
+This is source guidance with a human acceptance scenario, not live runtime
+or client-release evidence.
+
 ## Source and ownership
 
 Owner direction on 26 October 2026 selected this repository, subject to preserving

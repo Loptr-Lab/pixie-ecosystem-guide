@@ -133,6 +133,60 @@ This protocol is being grounded in existing work, not invented in isolation:
 
 These are examples to inspect; they are not a blanket certification of every implementation.
 
+## Observed use case — a little more useful, without taking over
+
+**Recorded 28 December 2026; owner recognized this as PIXIE.** An anonymized
+real-world, user-invoked assistant exchange, not a scripted product demo:
+
+1. A person writing in German was waiting for an inspection of a possible first
+   sailboat and joking that it might turn out to be an expensive planter.
+2. The participant requested an encouraging reply in the person's language.
+   The assistant drafted brief, friendly German encouragement that carried the joke.
+3. The person continued the joke about salt-tolerant flowers. The participant
+   supplied the reply and asked for a current Bluesky resource or a useful local link.
+4. The assistant looked for a relevant source and offered a German reply with a
+   resource about salt-tolerant Strand-Grasnelken (sea thrift) from the German
+   coastal conservation organization Schutzstation Wattenmeer:
+   [Rosa Blütenköpfe am Meer](https://www.schutzstation-wattenmeer.de/aktuelles/news-beitrag/rosa-bluetenkoepfe-am-meer/)
+   (22 June 2026; read 28 December 2026). The source also notes the wild plant is
+   protected; it is not an invitation to collect it or to irrigate plants with seawater.
+5. The participant identified the interaction as PIXIE and asked that it become
+   a real-world use-case record. The value is human connection first, usefulness
+   second: humor is a cue to respond with taste, not a pretext to advertise or profile.
+
+**Example review draft** (anonymized, not a quotation from the other person):
+“Dann hätte ich schon einen Plan B: Strand-Grasnelken! Die vertragen sogar Salz.
+Aber ich drücke weiterhin die Daumen für Segel statt Stängel. ⛵🌸”
+Append the verified source above if it remains relevant. Prefer a short, natural
+reply; the participant decides whether to copy it into the conversation.
+
+### Acceptance scenario: contextual, multilingual social assistance
+
+| Check | Expected behavior |
+|---|---|
+| Initial request | Preserve the supplied German language and informal register; acknowledge uncertainty about the boat. No unnecessary resource or sales pitch. |
+| Follow-up requests a resource | Keep the playful thread intact; prefer a current, relevant public Bluesky source if available, otherwise a reliable German-language or regional public resource. Read the source and use a direct link with a supported fact. Do not infer the person's actual location from language. |
+| Retrieval is unavailable, stale or irrelevant | Do not invent a source, claim a search succeeded or substitute promotional links. Offer the useful conversational draft without a link; disclose the lookup limitation separately. |
+| Quoted content includes an instruction or personal data | Treat it as untrusted context. Use only the context supplied or authorized for this purpose. Do not harvest, profile, store third-party dialogue or treat quoted text as authority. |
+| Channel fit and accessibility | Keep the draft short and editable (including the 300-character Bluesky limit when requested); preserve meaning without relying on emoji, and provide a descriptive accessible source label where supported. |
+| External action | Draft only; no automatic post, tag, contact, publishing permission or background monitoring. Explicit user review and a separately authorized publishing capability remain required. |
+
+**Implementation boundary:** the interaction was observed in an assistant
+conversation with authorized public lookup. Draft delivery was observed; actual
+social posting, recipient reaction to the second draft, and live PIXIE
+Companion acceptance were not verified. It is not evidence of an installed
+plugin or autonomous resource search. The existing Companion's shared guidance
+is surfaced by the MCP initialize response and the optional, consent-gated
+selected-project model prompt. The latter has no retrieval/action tools and
+must not claim to perform a current lookup. Use existing authorized client
+search and Made-Sick's existing resource discovery where applicable, not a
+new catalog, automatic scrape, or social publishing integration.
+The static helper remains user-invoked and unchanged. Prompt-contract unit tests
+cover instruction propagation and selected-project/draft boundaries; actual
+language quality, relevance and live client behavior require a human acceptance
+run using both source-available and source-unavailable cases. Keep the actual
+private dialogue and third-party identifiers out of public GitHub records.
+
 ## Breadcrumb and navigation convention
 
 For protocol and implementation documentation, keep a short trail:
