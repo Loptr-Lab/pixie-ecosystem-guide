@@ -10,6 +10,8 @@ PIXIE is associated with Akasha, the element of space. Mortis assists Death; PIX
 
 Development shorthand: PIXIE is the floppy disk, the keeper of the creator’s brief and sources; Johnson is the Zip drive, supporting production and teaching. PIXIE carries a client-approved brief and source/credit record to Creator OS; Johnson helps teach or produce from it. These are distinct roles and intended handoffs, not a claim of automatic software integration.
 
+Worked production boundary: an artist can bring an original lyric and creative brief; PIXIE preserves the selected evidence, version and permissions, Creator OS coordinates a reviewed manual handoff, and Johnson teaches or prepares a bounded A/B production comparison. The artist and human producer choose whether to proceed, revise, decline or agree paid scope; keep the original MIDI and score, no personal access or emotional disclosure required. A free practice gift can be useful without a response. No publication, commercial clearance, relationship, voice imitation or autonomous producer is implied. The Safe Harbor composition review demonstrates this method; it is not canon or a connected workflow. See [the existing composition and rhythm lesson review](https://github.com/Loptr-Lab/training/pull/122).
+
 - [Violet’s story lineage and right to live](https://violet.daddyslittlemortis.com/story/right-to-live.html)
 - [50 Ways to Leave Another — producer pathway](https://50ways.loptrlab.com/START-HERE.html)
 - [PIXIE Creator OS — creator workflow](https://ceo.loptrlab.com/pixie-creator-os/)
