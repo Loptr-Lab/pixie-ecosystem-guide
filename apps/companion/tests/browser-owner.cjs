@@ -46,7 +46,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   await lab.getByRole('button',{name:'Retry receipt'}).click();await lab.getByRole('status').filter({hasText:'Duplicate blocked'}).waitFor();
   const accept=lab.getByRole('button',{name:'Enter · Accept'});await accept.focus();await page.keyboard.press('Enter');
   await lab.getByLabel('Local annotation (fictional only, 240 characters)').fill('Fictional browser check');
-  await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.getByText('Fictional browser check',{exact:false}).waitFor();
+  await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.locator('.practice-review').getByText('Fictional browser check',{exact:false}).waitFor();
   for(const width of [320,390,820,1440]){
    await page.setViewportSize({width,height:820});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width);
