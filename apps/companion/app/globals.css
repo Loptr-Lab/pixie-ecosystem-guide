@@ -3603,8 +3603,12 @@ letter-spacing:-.035em;
 .pixie-companion .practice-intro-copy,.pixie-companion .practice-hero-art{min-width:0}
 .pixie-companion .practice-intro-copy h1{font-size:clamp(2rem,4vw,3rem);line-height:1.2;max-width:none;margin-bottom:var(--space-2)}
 .pixie-companion .practice-intro-copy p:not(.eyebrow),.pixie-companion .practice-choices p{font-size:1em;line-height:1.7;max-width:none}
-.pixie-companion .practice-entry-actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-block:var(--space-2)}
-.pixie-companion .practice-entry-actions a{display:inline-flex;align-items:center;min-height:48px;max-width:100%}
+/* Both workbench navigation pairs use the same primary/secondary action geometry.
+   Keep anchors for destinations and native buttons for opening the workspace. */
+.pixie-companion .practice-route-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14rem,calc(50% - var(--space-1)))),1fr));grid-auto-rows:1fr;gap:var(--space-2);align-items:stretch;width:min(100%,52rem);min-width:0;margin-block:var(--space-2)}
+.pixie-companion .practice-route-actions>:is(button,a){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-width:0;width:100%;max-width:100%;min-height:48px;margin:0;padding:.7em clamp(.65rem,1.5vw,1.25rem);font:inherit;font-weight:650;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;border:1px solid transparent;border-radius:var(--md-sys-shape-corner-small);text-decoration:none}
+.pixie-companion .practice-route-actions>a{background:transparent;color:var(--mint);border-color:var(--md-sys-color-outline)}
+.pixie-companion .practice-route-actions>a:hover{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);text-decoration:underline}
 .pixie-companion .practice-hero-art{margin:0;width:100%}
 .pixie-companion .practice-hero-art img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .pixie-companion .practice-hero-art figcaption{color:var(--muted);font-size:1em;line-height:1.6;margin-top:.6rem}
@@ -3629,4 +3633,3 @@ letter-spacing:-.035em;
 .pixie-companion .practice-creator-handoff :is(p,li){max-width:none;line-height:1.7}
 .pixie-companion .practice-creator-handoff ol{padding-left:1.5em}
 .pixie-companion .practice-creator-handoff li+li{margin-top:.6em}
-.pixie-companion .practice-creator-handoff a{display:inline-flex;align-items:center;min-height:48px;max-width:100%;overflow-wrap:anywhere}

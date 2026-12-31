@@ -121,7 +121,13 @@ administrative form. The review candidate opens the field workbench on the
 unfragmented entry URL; My projects and existing deep links remain available,
 and the normal accessible workspace is a prominent direct action. Keep relative
 reading type, consistent action geometry, full-width standalone content and
-responsive media. The legacy keypad mapping is fictional browser practice,
+responsive media. Both workspace/independent-route action pairs use one local
+group in the authoritative stylesheet, with matching inherited text, padding,
+at least 48px targets, semantic primary/outlined-secondary roles and explicit
+spacing. Wrap longer labels and stack at reduced width or enlarged text without
+shrinking type. Keep native button and anchor semantics, destinations, focus
+and reading preferences; do not use literal whitespace between dissimilar
+controls as spacing. The legacy keypad mapping is fictional browser practice,
 not original phone firmware or a supported hardware route. Keep the Socialite,
 Curator and tablet roles distinct; preserve the same local synthetic handoff
 and explicit review/accept/decline steps across input options. Do not claim
