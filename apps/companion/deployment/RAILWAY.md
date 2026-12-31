@@ -220,3 +220,30 @@ repair/restore a reviewed backup; never replace saved data with an empty workspa
 The old ChatGPT Site is a temporary migration source, not a permanent second Companion. Keep it intact until the cutover gates below pass and the owner explicitly authorizes retirement.
 
 Current Railway service and volume must be checked against connected Railway state before any deployment; do not assume this documentation is live proof of the candidate revision. Never apply unrelated staged configuration changes.
+
+## Device-first UI backport review — 31 December 2026
+
+The verified existing production source is release/pixie-evidence-0.6.0,
+697950c9f2be0d839c7586f20211215d4b7f47dd (deployment
+5f904677-1a6f-4d31-bbe1-a7df6c93019b). This candidate ports only approved
+main PRs #39/#40's virtual device entrance, practice, art, handoff directions
+and matching action geometry into the release's existing stylesheet/palette.
+The original private workspace and sign-in entry remain available; the old
+release's handoff shares the name, purpose and last saved draft, not the
+newer source-context capability. Static WebP is served from the existing
+validated static directory with its correct MIME type and nosniff; no private
+storage route, auth, schema, dependencies, provider, or environment changes.
+
+The independent #33 Story Finder backport remains a separate candidate and
+is not included here. The existing unrelated Railway staged change must not
+be applied. Current volume backup inventory was empty; Railway refused a
+manual backup because the workspace is not on Pro. Do not merge into the
+deployment branch or restart production until the owner-approved encrypted
+backup and isolated restore are verified and release gates above are met.
+Do not upgrade the billing plan, apply pending infrastructure changes,
+migrate Site/client data or restore over live data as a workaround.
+
+The synthetic browser path tests the four virtual device modes, source
+artwork served by the existing HTTP server, 12 width/text configurations,
+private sign-in, persistence/restart, account separation, and helper controls.
+Physical devices and actual production authentication remain unverified.

@@ -45,6 +45,26 @@ jobs:
       - name: Confirm generated entrypoint
         run: test -s tangled-site/index.html
 
+      - name: Check out approved Creator OS release fixture
+        uses: actions/checkout@v4
+        with:
+          repository: ibloud/pixie-creator-os
+          ref: f2480dce7100fc4d188987571c5beec58ffb7f30
+          path: .ci-creator
+          persist-credentials: false
+      - name: Prepare existing browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pixie-browser" --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          node "$RUNNER_TEMP/pixie-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          echo "PIXIE_PLAYWRIGHT_MODULE=$RUNNER_TEMP/pixie-browser/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "PIXIE_CHROMIUM=$(node -e 'console.log(require(process.argv[1]).chromium.executablePath())' "$RUNNER_TEMP/pixie-browser/node_modules/playwright")" >> "$GITHUB_ENV"
+      - name: Verify private workspace and helper browser journey
+        run: node tests/browser-owner.cjs
+      - name: Verify Creator OS handoff using approved fixture
+        env:
+          PIXIE_CREATOR_ROOT: ${{ github.workspace }}/.ci-creator
+        run: node tests/browser-creator.cjs
+
   existing-guide:
     name: Preserve existing guide
     runs-on: ubuntu-latest
