@@ -1,5 +1,5 @@
 'use client';
-import {useReducer,useState} from 'react';
+import {useLayoutEffect,useReducer,useRef,useState} from 'react';
 import {initialPractice,practiceCards,stepPractice} from '../lib/device-practice.mjs';
 
 type DeviceChoice = 'phone' | 'rotary' | 'keyboard' | 'tablet';
@@ -7,6 +7,8 @@ export default function DevicePractice({onOpenWorkspace}:{onOpenWorkspace:()=>vo
  const [state,dispatch]=useReducer(stepPractice,undefined,initialPractice);
  const [choice,setChoice]=useState<DeviceChoice>('phone');
  const [sender,setSender]=useState<'phone'|'rotary'>('phone');
+ const focusTarget=useRef<string|null>(null);
+ useLayoutEffect(()=>{if(focusTarget.current){document.getElementById(focusTarget.current)?.focus();focusTarget.current=null;}},[choice,sender]);
  const current=practiceCards[state.index],receipt=state.receipt;
  const deviceChoices: {id:DeviceChoice;title:string;detail:string;symbol:string}[] = [
   {id:'phone',title:'Retro slider phone',detail:'2 / 8 choose · 5 review · 0 back',symbol:'▣'},
@@ -15,9 +17,11 @@ export default function DevicePractice({onOpenWorkspace}:{onOpenWorkspace:()=>vo
   {id:'tablet',title:'Tablet review',detail:'Review the receipt and notes',symbol:'▤'},
  ];
  function chooseDevice(next:DeviceChoice){
+  const target=next==='keyboard'?'practice-curator-heading':next==='tablet'?'practice-review-title':'practice-sender-heading';
+  if(choice===next){document.getElementById(target)?.focus();return;}
+  focusTarget.current=target;
   setChoice(next);
   if(next==='phone'||next==='rotary')setSender(next);
-  requestAnimationFrame(()=>document.getElementById(next==='keyboard'?'practice-curator-heading':next==='tablet'?'practice-review-title':'practice-sender-heading')?.focus());
  }
  function phoneKey(key:string){
   if(frozen)return;
@@ -56,6 +60,12 @@ export default function DevicePractice({onOpenWorkspace}:{onOpenWorkspace:()=>vo
     <button type="button" disabled={receipt?.status!=='accepted'} onClick={()=>dispatch({type:'draft'})}>Prepare draft receipt</button>
    </article>
   </div>
-  <section className="practice-review onboarding" aria-labelledby="practice-review-title"><h2 id="practice-review-title" tabIndex={-1}>Tablet / browser review</h2>{receipt?<><p><strong>{receipt.id}</strong> · {receipt.status}</p>{receipt.status==='draft'&&<><p>{receipt.payload.title} — {receipt.payload.detail}</p><p><strong>Annotation:</strong> {state.annotation||'None'}</p><p>Draft is visible only in this session; no external record or real transfer.</p></>}</>:<p>Once a fictional offer is approved, watch its receipt progress here. No account or permission request.</p>}<p>Try offline → approve → reconnect → retry; the receipt ID remains the same. Retry again to see duplicate rejection. Decline another offer; clear the exercise to forget it.</p><p><a href="https://github.com/ibloud/pixie-creator-os/pull/79">Read the proposed handoff design</a> · <a href="https://github.com/Loptr-Lab/training/pull/124">Review the hardware design lesson</a>. Player-owned contemporary device concepts, separate from GerryLand’s rental fleet. Native firmware, device-to-device transport and physical accessibility remain unverified.</p></section>
+  <section className="practice-review onboarding" aria-labelledby="practice-review-title"><h2 id="practice-review-title" tabIndex={-1}>Tablet / browser review</h2>{receipt?<><p><strong>{receipt.id}</strong> · {receipt.status}</p>{receipt.status==='draft'&&<><p>{receipt.payload.title} — {receipt.payload.detail}</p><p><strong>Annotation:</strong> {state.annotation||'None'}</p><p>Draft is visible only in this session; no external record or real transfer.</p></>}</>:<p>Once a fictional offer is approved, watch its receipt progress here. No account or permission request.</p>}<p>Try offline → approve → reconnect → retry; the receipt ID remains the same. Retry again to see duplicate rejection. Decline another offer; clear the exercise to forget it.</p><p><a href="https://github.com/ibloud/pixie-creator-os/pull/79">Read the proposed handoff design</a> · <a href="https://github.com/Loptr-Lab/training/pull/124">Review the hardware design lesson</a>. Player-owned contemporary device concepts, separate from GerryLand’s rental fleet. Native firmware, device-to-device transport and physical accessibility remain unverified.</p>
+  <div className="practice-creator-handoff"><p className="eyebrow">02 · CONTINUE THE REAL WORK</p><h3>How PIXIE works with Creator OS</h3>
+  <p>PIXIE keeps project purpose, evidence and next actions; Creator OS is the separate creative workspace for preparing music, media and promotions. The virtual receipt here teaches review and consent; it does not become a real project record.</p>
+  <ol><li>Open My projects and sign in with your Atmosphere identity to select or create your private project.</li><li>In Creative workspace, choose <strong>Open selected project in Creator OS</strong> and review the confirmation. Only the selected project context, last saved Creator draft and separately reviewed source context are offered; other projects, notes and credentials stay here.</li><li>Work in Creator OS, explicitly return a draft for review, then choose whether to save the returned draft to the original private project. Publication is always a separate decision.</li></ol>
+  <p className="note">This is the intended and locally tested handoff on this review source. The live Creator OS and Railway release must support compatible versions; hardware pairing and native transfer are not established.</p>
+  <button type="button" className="primary" onClick={onOpenWorkspace}>Open My projects →</button> <a href="https://ibloud.github.io/pixie-creator-os/">Explore Creator OS independently ↗</a>
+  </div></section>
  </section>;
 }

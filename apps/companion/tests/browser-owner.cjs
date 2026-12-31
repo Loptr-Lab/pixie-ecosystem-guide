@@ -40,9 +40,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   await page.getByRole('button',{name:'Device lab',exact:true}).click();
   const lab=page.locator('.device-practice');await lab.getByRole('heading',{name:'Choose your device. Keep the thread.'}).waitFor();
   await lab.getByRole('button',{name:/Retro slider phone/}).click();
-  await lab.getByRole('heading',{name:'Retro slider handset'}).waitFor();
+  await lab.getByRole('heading',{name:'Retro slider handset'}).waitFor();await page.waitForFunction(()=>document.activeElement.id==='practice-sender-heading');
   const phoneKeys=lab.getByRole('group',{name:'Virtual slider keypad'});
-  await phoneKeys.getByRole('button',{name:'8 Next',exact:true}).focus();await page.keyboard.press('8');
+  await phoneKeys.getByRole('button',{name:'8 Next',exact:true}).press('8');
   await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
   await page.keyboard.press('5');await lab.getByText('Only the title and detail above.',{exact:false}).waitFor();
   await page.keyboard.press('0');assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
@@ -60,6 +60,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   const accept=lab.getByRole('button',{name:'Enter · Accept'});await accept.focus();await page.keyboard.press('Enter');
   await lab.getByLabel('Local annotation (fictional only, 240 characters)').fill('Fictional browser check');
   await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.locator('.practice-review').getByText('Fictional browser check',{exact:false}).waitFor();
+  await lab.getByRole('heading',{name:'How PIXIE works with Creator OS'}).waitFor();assert.equal(await lab.getByRole('link',{name:'Explore Creator OS independently ↗'}).getAttribute('href'),'https://ibloud.github.io/pixie-creator-os/');
   for(const width of [320,390,820,1440]){
    await page.setViewportSize({width,height:820});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width);

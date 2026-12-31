@@ -3624,3 +3624,9 @@ letter-spacing:-.035em;
 .pixie-companion .practice-inert-key{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:1em;font-weight:650}
 .pixie-companion .practice-phone-keypad button strong{font-size:1.25em;}
 .pixie-companion .practice-device h2:focus-visible,.pixie-companion .practice-review h2:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+
+.pixie-companion .practice-creator-handoff{border-top:1px solid var(--line);margin-top:var(--space-3);padding-top:var(--space-3)}
+.pixie-companion .practice-creator-handoff :is(p,li){max-width:none;line-height:1.7}
+.pixie-companion .practice-creator-handoff ol{padding-left:1.5em}
+.pixie-companion .practice-creator-handoff li+li{margin-top:.6em}
+.pixie-companion .practice-creator-handoff a{display:inline-flex;align-items:center;min-height:48px;max-width:100%;overflow-wrap:anywhere}
