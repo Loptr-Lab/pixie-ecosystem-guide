@@ -112,3 +112,26 @@ MCP changes, old Site retirement, DNS or storage migration.
 
 29 October 2026: consolidated existing source and accepted artwork references;
 documentation only. No Companion UI, icon, code or runtime deployment changed.
+
+## Device-facing entrance — owner direction, 31 December 2026
+
+Use the same principle as GerryLand's virtual handset: make the input mechanism
+visible and teach what the controls do, without turning the product into an
+administrative form. The review candidate opens the field workbench on the
+unfragmented entry URL; My projects and existing deep links remain available,
+and the normal accessible workspace is a prominent direct action. Keep relative
+reading type, consistent action geometry, full-width standalone content and
+responsive media. The legacy keypad mapping is fictional browser practice,
+not original phone firmware or a supported hardware route. Keep the Socialite,
+Curator and tablet roles distinct; preserve the same local synthetic handoff
+and explicit review/accept/decline steps across input options. Do not claim
+physical device or VoiceOver acceptance from browser tests.
+
+The owner requested Phuck Godfellow in a retro cyberpunk costume holding a
+legacy curved slider phone. `apps/companion/public/phuck-slider-guide.webp` is a
+new AI-assisted illustration based on the existing approved Phuck artwork
+(`phuck-anti-corporate.png`); web rendition 1000×667, no film actor likeness or
+sponsorship. It is a costume/device concept, not a change to PIXIE's character
+kit, sigil, or established canon. Keep the source illustration separate from
+functional controls; all directions are live selectable text. This is a review
+candidate only; production release and storage gates remain unchanged.
