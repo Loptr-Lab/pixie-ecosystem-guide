@@ -160,3 +160,14 @@ for (const url of [kit.character_music.violet_embed,kit.character_music.pixie_mo
 }
 assert.equal((sketchHtml.match(/class="kit-suno-player"/g) || []).length,2);
 assert.ok(sketchHtml.includes('class="kit-akasha-trailer"') && css.includes('kit-akasha-trailer'),'Center existing Akasha trailer in the shared stylesheet.');
+
+// Approved crossover is a non-canon house spot, with one destination and descriptive image text.
+const crossover = sketchHtml.match(/<figure class="ecosystem-visual" id="phuck-crossover">[\s\S]*?<\/figure>/)?.[0];
+assert.ok(crossover, 'Crossover card is in the character gallery');
+const crossoverLinks = [...crossover.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+assert.equal(crossoverLinks.length, 2);
+assert.equal(crossoverLinks[0], crossoverLinks[1], 'Image and caption link to the same build');
+assert.match(crossoverLinks[0], /PHUCK-CHARACTER-SHEET\.md$/);
+assert.match(crossover, /Loptr Lab house spot · Crossover concept/);
+assert.match(crossover, /alt="[^"]*How’d you get in here\?/);
+assert.ok(readFileSync(new URL('../assets/pixie-phuck-howd-you-get-in-here.webp', import.meta.url)).subarray(8,12).toString()==='WEBP');

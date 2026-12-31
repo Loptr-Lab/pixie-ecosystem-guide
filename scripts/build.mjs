@@ -69,7 +69,7 @@ copyFileSync(path.join(root, "assets", "pixie-forms-proposal.webp"), path.join(o
 // Public specification only; no Companion runtime or release-gate changes.
 for (const file of ["evidence-package.schema.json", "evidence-workflow.md", "evidence-workflow.html"]) copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
 
-for (const file of ["pixie-kit-human-turnaround.webp","pixie-kit-ethereal.webp","pixie-kit-hologram.webp","pixie-kit-sigil-starburst.webp","pixie-kit-sigil-swept.webp","pixie-kit-sigil-portrait.webp"]) {
+for (const file of ["pixie-kit-human-turnaround.webp","pixie-kit-ethereal.webp","pixie-kit-hologram.webp","pixie-kit-sigil-starburst.webp","pixie-kit-sigil-swept.webp","pixie-kit-sigil-portrait.webp","pixie-phuck-howd-you-get-in-here.webp"]) {
   copyFileSync(path.join(root, "assets", file), path.join(output, "assets", file));
 }
 
