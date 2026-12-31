@@ -15,19 +15,86 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
  const browser=await chromium.launch({headless:true,executablePath:process.env.PIXIE_CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']});
  const mount=async storageState=>{const context=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,storageState});await context.route('**/*',async route=>{
   const request=route.request(),url=new URL(request.url());
-  if(url.origin==='https://identity.example.test')return route.fulfill({status:303,headers:{Location:origin+'/?state='+url.searchParams.get('state')+'&code='+(url.searchParams.get('login_hint')==='stranger.test'?'stranger':'owner')+'&iss='+encodeURIComponent('https://identity.example.test')}});
+  if(url.origin==='https://identity.example.test'){const callback=origin+'/?state='+url.searchParams.get('state')+'&code='+(url.searchParams.get('login_hint')==='stranger.test'?'stranger':'owner')+'&iss='+encodeURIComponent('https://identity.example.test');return route.fulfill({contentType:'text/html',body:'<!doctype html><script>location.replace('+JSON.stringify(callback)+')</script>'});}
   if(url.origin!==origin)return route.fulfill({contentType:'application/json',body:'{}',headers:{'access-control-allow-origin':'*'}});
   const headers={...request.headers(),Host:host};delete headers['host'];
   const response=await fixtureFetch(base+url.pathname+url.search,{method:request.method(),headers,body:request.postData()||undefined});
   const outgoing=Object.fromEntries(response.headers);if(response.headers.getSetCookie().length)outgoing['set-cookie']=response.headers.getSetCookie().join('\n');
+  // Match the paired Creator fixture: fulfilled HTTP redirects can leave the
+  // route on newer Chromium. Assert the real server redirect/cookie response,
+  // then navigate within this synthetic boundary without contacting production.
+  if(response.status===303){assert.equal(response.headers.get('location'),'/#account');delete outgoing.location;outgoing['content-type']='text/html';return route.fulfill({status:200,headers:outgoing,body:'<!doctype html><script>location.replace('+JSON.stringify(origin+'/#account')+')</script>'});}
   await route.fulfill({status:response.status,headers:outgoing,body:Buffer.from(await response.arrayBuffer())});
  });return context;};
  let context;
  try{
   await createWorkspaceService(createFileWorkspaceStore(path.join(dir,'workspace.json'))).run('workspace_create',{name:'Unowned legacy project'});const legacyBefore=await fs.readFile(path.join(dir,'workspace.json'),'utf8');
   await start();context=await mount();let page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(origin+'/#creator');await page.getByRole('heading',{name:'Greetings. Let’s keep the thread.'}).waitFor();
+  await page.goto(origin+'/');const launch=page.locator('.device-practice');
+  await launch.getByRole('heading',{name:'Choose your device. Keep the thread.'}).waitFor();
+  const artwork=launch.locator('.practice-hero-art img');await artwork.waitFor();await page.waitForFunction(()=>document.querySelector('.practice-hero-art img')?.naturalWidth===1000);
+  await launch.getByRole('button',{name:/Open my regular workspace/}).click();
+  await page.getByRole('heading',{name:'Greetings. Let’s keep the thread.'}).waitFor();assert.equal(new URL(page.url()).hash,'#creator');
   assert.equal(await page.getByLabel('Server connection key').count(),0);
+  // Virtual handheld exercise uses synthetic local state, before authentication.
+  await page.getByRole('button',{name:'Device lab',exact:true}).click();
+  const lab=page.locator('.device-practice');await lab.getByRole('heading',{name:'Choose your device. Keep the thread.'}).waitFor();
+  await lab.getByRole('button',{name:/Retro slider phone/}).click();
+  await lab.getByRole('heading',{name:'Retro slider handset'}).waitFor();await page.waitForFunction(()=>document.activeElement.id==='practice-sender-heading');
+  const phoneKeys=lab.getByRole('group',{name:'Virtual slider keypad'});
+  await phoneKeys.getByRole('button',{name:'8 Next',exact:true}).press('8');
+  await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
+  await page.keyboard.press('5');await lab.getByText('Only the title and detail above.',{exact:false}).waitFor();
+  await page.keyboard.press('0');assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
+  await lab.getByRole('button',{name:/Socialite rotary/}).click();await lab.getByRole('heading',{name:'T-Embed rotary'}).waitFor();
+  await lab.getByRole('button',{name:'Clear practice / start again'}).click();
+  const rotate=lab.getByRole('button',{name:'Next ↷'});await rotate.focus();await page.keyboard.press('ArrowRight');
+  await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
+  assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
+  await lab.getByRole('button',{name:'Simulated connection: online'}).click();
+  await lab.getByRole('button',{name:/Press.*Review/}).click();await lab.getByRole('button',{name:'Approve simulated share'}).click();
+  await lab.getByRole('status').filter({hasText:'Offline: offer held'}).waitFor();
+  assert.equal(await lab.getByRole('button',{name:'Enter · Accept'}).isDisabled(),true);
+  await lab.getByRole('button',{name:'Simulated connection: offline'}).click();await lab.getByRole('button',{name:'Retry receipt'}).click();
+  await lab.getByRole('button',{name:'Retry receipt'}).click();await lab.getByRole('status').filter({hasText:'Duplicate blocked'}).waitFor();
+  const accept=lab.getByRole('button',{name:'Enter · Accept'});await accept.focus();await page.keyboard.press('Enter');
+  await lab.getByLabel('Local annotation (fictional only, 240 characters)').fill('Fictional browser check');
+  await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.locator('.practice-review').getByText('Fictional browser check',{exact:false}).waitFor();
+  await lab.getByRole('heading',{name:'How PIXIE works with Creator OS'}).waitFor();assert.equal(await lab.getByRole('link',{name:'Explore Creator OS independently ↗'}).getAttribute('href'),'https://ibloud.github.io/pixie-creator-os/');
+  const routeMeasures=[];
+  for(const width of [320,390,768,820,1024,1440]){
+   await page.setViewportSize({width,height:820});
+   for(const scale of [100,200]){
+    await page.evaluate(scale=>{document.documentElement.style.fontSize=scale+'%';document.documentElement.style.setProperty('--pixie-font-size',18*scale/100+'px');},scale);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width+' / '+scale+'%');
+    assert.ok(await lab.locator('button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=48)),'Device controls remain 48px '+width+' / '+scale+'%');
+    const pairs=await lab.locator('.practice-route-actions').evaluateAll(groups=>groups.map(group=>{
+     const g=group.getBoundingClientRect(),controls=[...group.children].map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,top:r.top,left:r.left,right:r.right,bottom:r.bottom,width:r.width,height:r.height,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,padding:s.padding,border:s.borderRadius,bg:s.backgroundColor,color:s.color};});
+     const [first,second]=controls;return {controls,gap:getComputedStyle(group).gap,groupWidth:g.width,horizontal:Math.abs(first.top-second.top)<1,within:controls.every(c=>c.left>=g.left-1&&c.right<=g.right+1&&c.left>=0&&c.right<=innerWidth+1),distance:Math.abs(first.top-second.top)<1?second.left-first.right:second.top-first.bottom};
+    }));
+    assert.equal(pairs.length,2);
+    for(const pair of pairs){
+     const [button,link]=pair.controls;
+     assert.equal(button.tag,'BUTTON');assert.equal(link.tag,'A');
+     assert.ok(pair.within&&pair.distance>=15,'Route separation and containment '+width+' / '+scale+'%');
+     assert.ok(button.height>=48&&link.height>=48&&Math.abs(button.height-link.height)<1&&Math.abs(button.width-link.width)<1,'Equal route action geometry');
+     assert.deepEqual([button.font,button.weight,button.line,button.padding,button.border],[link.font,link.weight,link.line,link.padding,link.border],'Matched typography, padding and corners');
+     assert.equal(button.font,18*scale/100+'px','Reading preference scales both routes');
+     assert.notEqual(button.bg,link.bg,'Primary and secondary retain visual hierarchy');
+     if(width<=390)assert.equal(pair.horizontal,false,'Narrow route pair stacks');
+    }
+    routeMeasures.push({width,scale,pairs:pairs.map(({controls,distance,horizontal})=>({width:controls[0].width,height:controls[0].height,gap:distance,font:controls[0].font,horizontal}))});
+   }
+  }
+  await page.evaluate(()=>{document.documentElement.style.fontSize='';document.documentElement.style.removeProperty('--pixie-font-size');});
+  if(process.env.PIXIE_EVIDENCE_DIR){await fs.mkdir(process.env.PIXIE_EVIDENCE_DIR,{recursive:true});await page.setViewportSize({width:1363,height:900});await lab.locator('.practice-creator-handoff').screenshot({path:path.join(process.env.PIXIE_EVIDENCE_DIR,'creator-handoff-1363.png')});await lab.locator('.device-practice-intro').screenshot({path:path.join(process.env.PIXIE_EVIDENCE_DIR,'device-entrance-1363.png')});await fs.writeFile(path.join(process.env.PIXIE_EVIDENCE_DIR,'practice-actions-layout.json'),JSON.stringify(routeMeasures,null,2));}
+  console.log('PASS: both route pairs share matched targets, styling and 16px spacing at 12 width/text configurations.');
+  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await lab.locator('.practice-dial-press').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await lab.getByRole('button',{name:'Clear practice / start again'}).click();assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').inputValue(),'');
+  await lab.getByRole('button',{name:/Press.*Review/}).click();await lab.getByRole('button',{name:'Approve simulated share'}).click();
+  await lab.getByRole('button',{name:'Esc · Decline'}).focus();await page.keyboard.press('Escape');assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').isDisabled(),true);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:820,height:1180});await page.getByRole('button',{name:'My projects',exact:true}).click();
+
   await page.goto(origin+'/#account');await page.getByLabel('Find your atmosphere account').fill('owner.test');await page.getByRole('button',{name:'Continue with Atmosphere',exact:true}).click();
   await page.getByText('Your atmosphere identity is connected.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'My projects',exact:true}).click();const w=page.locator('.creator-workspace');

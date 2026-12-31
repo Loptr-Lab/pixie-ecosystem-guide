@@ -8,12 +8,14 @@ import {createCompanionServer} from '../server.mjs';
 test('independent browser/API and authenticated MCP share operations without Sites headers',async()=>{
  const root=await mkdtemp(path.join(os.tmpdir(),'pixie-runner-'));
  await writeFile(path.join(root,'index.html'),'<h1>Fixture</h1>');
+ await writeFile(path.join(root,'preview.webp'),Buffer.from('test-image-fixture'));
  const server=createCompanionServer({root,token:'test-only-'.repeat(5),fetcher:()=>{throw Error('Unexpected network');}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
  const post=(route,value,headers={})=>fetch(origin+route,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(value)});
  try{
   assert.match(await(await fetch(origin)).text(),/Fixture/);
+  const preview=await fetch(origin+'/preview.webp');assert.equal(preview.status,200);assert.equal(preview.headers.get('content-type'),'image/webp');assert.equal(preview.headers.get('x-content-type-options'),'nosniff');
   const browser=await(await post('/api/companion',{name:'list_projects',args:{}})).json();assert.equal(browser.projects.length,13);
   assert.equal((await post('/api/companion',{name:'list_projects',args:{}},{Origin:'https://evil.invalid'})).status,403);
   const rpc={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'list_projects',arguments:{}}};
