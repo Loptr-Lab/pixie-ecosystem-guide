@@ -30,11 +30,24 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
  try{
   await createWorkspaceService(createFileWorkspaceStore(path.join(dir,'workspace.json'))).run('workspace_create',{name:'Unowned legacy project'});const legacyBefore=await fs.readFile(path.join(dir,'workspace.json'),'utf8');
   await start();context=await mount();let page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(origin+'/#creator');await page.getByRole('heading',{name:'Greetings. Let’s keep the thread.'}).waitFor();
+  await page.goto(origin+'/');const launch=page.locator('.device-practice');
+  await launch.getByRole('heading',{name:'Choose your device. Keep the thread.'}).waitFor();
+  const artwork=launch.locator('.practice-hero-art img');await artwork.waitFor();await page.waitForFunction(()=>document.querySelector('.practice-hero-art img')?.naturalWidth===1000);
+  await launch.getByRole('button',{name:/Open my regular workspace/}).click();
+  await page.getByRole('heading',{name:'Greetings. Let’s keep the thread.'}).waitFor();assert.equal(new URL(page.url()).hash,'#creator');
   assert.equal(await page.getByLabel('Server connection key').count(),0);
   // Virtual handheld exercise uses synthetic local state, before authentication.
   await page.getByRole('button',{name:'Device lab',exact:true}).click();
-  const lab=page.locator('.device-practice');await lab.getByRole('heading',{name:'Two devices. One deliberate handoff.'}).waitFor();
+  const lab=page.locator('.device-practice');await lab.getByRole('heading',{name:'Choose your device. Keep the thread.'}).waitFor();
+  await lab.getByRole('button',{name:/Retro slider phone/}).click();
+  await lab.getByRole('heading',{name:'Retro slider handset'}).waitFor();
+  const phoneKeys=lab.getByRole('group',{name:'Virtual slider keypad'});
+  await phoneKeys.getByRole('button',{name:'8 Next',exact:true}).focus();await page.keyboard.press('8');
+  await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
+  await page.keyboard.press('5');await lab.getByText('Only the title and detail above.',{exact:false}).waitFor();
+  await page.keyboard.press('0');assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
+  await lab.getByRole('button',{name:/Socialite rotary/}).click();await lab.getByRole('heading',{name:'T-Embed rotary'}).waitFor();
+  await lab.getByRole('button',{name:'Clear practice / start again'}).click();
   const rotate=lab.getByRole('button',{name:'Next ↷'});await rotate.focus();await page.keyboard.press('ArrowRight');
   await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
   assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
@@ -51,6 +64,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
    await page.setViewportSize({width,height:820});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width);
    assert.ok(await lab.locator('button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=48)),'Device controls remain 48px '+width);
+   await page.evaluate(()=>document.documentElement.style.fontSize='200%');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab enlarged reflow '+width);await page.evaluate(()=>document.documentElement.style.fontSize='');
   }
   await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await lab.locator('.practice-dial-press').evaluate(el=>getComputedStyle(el).animationName),'none');
   await lab.getByRole('button',{name:'Clear practice / start again'}).click();assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').inputValue(),'');

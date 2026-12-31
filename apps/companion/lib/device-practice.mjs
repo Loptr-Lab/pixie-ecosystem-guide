@@ -8,13 +8,13 @@ export const practiceCards = Object.freeze([
 /** @typedef {{index:number,preview:boolean,online:boolean,sequence:number,receipt:Receipt|null,annotation:string,notice:string}} PracticeState */
 /** @typedef {{type:string,delta?:number,value?:string}} PracticeAction */
 /** @returns {PracticeState} */
-export const initialPractice = () => ({index:0,preview:false,online:true,sequence:1,receipt:null,annotation:'',notice:'Turn the rotary selector to choose a practice card.'});
+export const initialPractice = () => ({index:0,preview:false,online:true,sequence:1,receipt:null,annotation:'',notice:'Choose a fictional practice card and review it.'});
 /** @param {PracticeState} state @param {PracticeAction} action @returns {PracticeState} */
 export function stepPractice(state, action) {
  /** @param {Partial<PracticeState>} patch */
  const update = patch => ({...state,...patch});
  switch(action.type) {
- case 'turn': return state.receipt ? state : update({index:(state.index+(action.delta??0)+practiceCards.length)%practiceCards.length,preview:false,notice:'Selection changed. Press the dial to review.'});
+ case 'turn': return state.receipt ? state : update({index:(state.index+(action.delta??0)+practiceCards.length)%practiceCards.length,preview:false,notice:'Selection changed. Use your device’s review control.'});
  case 'review': return state.receipt ? state : update({preview:true,notice:'Review the exact fictional title and detail before sharing.'});
  case 'back': return state.receipt ? state : update({preview:false,notice:'Review closed. Nothing was shared.'});
  case 'share': {
