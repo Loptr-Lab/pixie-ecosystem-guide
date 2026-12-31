@@ -32,6 +32,32 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   await start();context=await mount();let page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(origin+'/#creator');await page.getByRole('heading',{name:'Greetings. Let’s keep the thread.'}).waitFor();
   assert.equal(await page.getByLabel('Server connection key').count(),0);
+  // Virtual handheld exercise uses synthetic local state, before authentication.
+  await page.getByRole('button',{name:'Device lab',exact:true}).click();
+  const lab=page.locator('.device-practice');await lab.getByRole('heading',{name:'Two devices. One deliberate handoff.'}).waitFor();
+  const rotate=lab.getByRole('button',{name:'Next ↷'});await rotate.focus();await page.keyboard.press('ArrowRight');
+  await lab.getByRole('heading',{name:'Source-card reference'}).waitFor();
+  assert.equal(await lab.getByRole('button',{name:'Approve simulated share'}).isDisabled(),true);
+  await lab.getByRole('button',{name:'Simulated connection: online'}).click();
+  await lab.getByRole('button',{name:/Press.*Review/}).click();await lab.getByRole('button',{name:'Approve simulated share'}).click();
+  await lab.getByRole('status').filter({hasText:'Offline: offer held'}).waitFor();
+  assert.equal(await lab.getByRole('button',{name:'Enter · Accept'}).isDisabled(),true);
+  await lab.getByRole('button',{name:'Simulated connection: offline'}).click();await lab.getByRole('button',{name:'Retry receipt'}).click();
+  await lab.getByRole('button',{name:'Retry receipt'}).click();await lab.getByRole('status').filter({hasText:'Duplicate blocked'}).waitFor();
+  const accept=lab.getByRole('button',{name:'Enter · Accept'});await accept.focus();await page.keyboard.press('Enter');
+  await lab.getByLabel('Local annotation (fictional only, 240 characters)').fill('Fictional browser check');
+  await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.getByText('Fictional browser check',{exact:false}).waitFor();
+  for(const width of [320,390,820,1440]){
+   await page.setViewportSize({width,height:820});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width);
+   assert.ok(await lab.locator('button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=48)),'Device controls remain 48px '+width);
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await lab.locator('.practice-dial-press').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await lab.getByRole('button',{name:'Clear practice / start again'}).click();assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').inputValue(),'');
+  await lab.getByRole('button',{name:/Press.*Review/}).click();await lab.getByRole('button',{name:'Approve simulated share'}).click();
+  await lab.getByRole('button',{name:'Esc · Decline'}).focus();await page.keyboard.press('Escape');assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').isDisabled(),true);
+  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:820,height:1180});await page.getByRole('button',{name:'My projects',exact:true}).click();
+
   await page.goto(origin+'/#account');await page.getByLabel('Find your atmosphere account').fill('owner.test');await page.getByRole('button',{name:'Continue with Atmosphere',exact:true}).click();
   await page.getByText('Your atmosphere identity is connected.',{exact:true}).waitFor();
   await page.getByRole('button',{name:'My projects',exact:true}).click();const w=page.locator('.creator-workspace');
