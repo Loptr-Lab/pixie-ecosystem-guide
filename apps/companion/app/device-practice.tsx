@@ -37,7 +37,7 @@ export default function DevicePractice({onOpenWorkspace}:{onOpenWorkspace:()=>vo
   <div className="practice-intro-copy"><p className="eyebrow">PIXIE · FIELD WORKBENCH</p>
    <h1 id="device-practice-title">Choose your device. Keep the thread.</h1>
    <p>Pick up where you left off, or learn the controls before using a real device. One workbench, different ways in.</p>
-   <div className="practice-entry-actions"><button type="button" className="primary" onClick={onOpenWorkspace}>Open my regular workspace →</button><a href="#practice-choices">Try a virtual device ↓</a></div>
+   <div className="practice-route-actions"><button type="button" className="primary" onClick={onOpenWorkspace}>Open my regular workspace →</button><a href="#practice-choices">Try a virtual device ↓</a></div>
    <p className="note">The lab uses fictional, browser-only practice. No hardware pairing, account, actual communication or saved project.</p>
   </div>
   <figure className="practice-hero-art"><img src="./phuck-slider-guide.webp" width="1000" height="667" alt="Phuck Godfellow, gold-yellow comic character in a black cyberpunk coat and amber glasses, holding a vintage curved mobile phone with a green screen."/><figcaption>Phuck Godfellow · original costume and legacy-handset concept, AI-assisted illustration. Not a real product or film affiliation.</figcaption></figure>
@@ -65,7 +65,7 @@ export default function DevicePractice({onOpenWorkspace}:{onOpenWorkspace:()=>vo
   <p>PIXIE keeps project purpose, evidence and next actions; Creator OS is the separate creative workspace for preparing music, media and promotions. The virtual receipt here teaches review and consent; it does not become a real project record.</p>
   <ol><li>Open My projects and sign in with your Atmosphere identity to select or create your private project.</li><li>In Creative workspace, choose <strong>Open selected project in Creator OS</strong> and review the confirmation. Only the selected project context, last saved Creator draft and separately reviewed source context are offered; other projects, notes and credentials stay here.</li><li>Work in Creator OS, explicitly return a draft for review, then choose whether to save the returned draft to the original private project. Publication is always a separate decision.</li></ol>
   <p className="note">This is the intended and locally tested handoff on this review source. The live Creator OS and Railway release must support compatible versions; hardware pairing and native transfer are not established.</p>
-  <button type="button" className="primary" onClick={onOpenWorkspace}>Open My projects →</button> <a href="https://ibloud.github.io/pixie-creator-os/">Explore Creator OS independently ↗</a>
+  <div className="practice-route-actions"><button type="button" className="primary" onClick={onOpenWorkspace}>Open My projects →</button><a href="https://ibloud.github.io/pixie-creator-os/">Explore Creator OS independently ↗</a></div>
   </div></section>
  </section>;
 }

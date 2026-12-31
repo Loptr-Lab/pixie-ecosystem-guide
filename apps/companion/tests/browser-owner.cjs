@@ -61,12 +61,34 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   await lab.getByLabel('Local annotation (fictional only, 240 characters)').fill('Fictional browser check');
   await lab.getByRole('button',{name:'Prepare draft receipt'}).click();await lab.locator('.practice-review').getByText('Fictional browser check',{exact:false}).waitFor();
   await lab.getByRole('heading',{name:'How PIXIE works with Creator OS'}).waitFor();assert.equal(await lab.getByRole('link',{name:'Explore Creator OS independently ↗'}).getAttribute('href'),'https://ibloud.github.io/pixie-creator-os/');
-  for(const width of [320,390,820,1440]){
+  const routeMeasures=[];
+  for(const width of [320,390,768,820,1024,1440]){
    await page.setViewportSize({width,height:820});
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width);
-   assert.ok(await lab.locator('button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=48)),'Device controls remain 48px '+width);
-   await page.evaluate(()=>document.documentElement.style.fontSize='200%');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab enlarged reflow '+width);await page.evaluate(()=>document.documentElement.style.fontSize='');
+   for(const scale of [100,200]){
+    await page.evaluate(scale=>{document.documentElement.style.fontSize=scale+'%';document.documentElement.style.setProperty('--pixie-font-size',18*scale/100+'px');},scale);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'Device lab reflow '+width+' / '+scale+'%');
+    assert.ok(await lab.locator('button').evaluateAll(buttons=>buttons.every(b=>b.getBoundingClientRect().height>=48)),'Device controls remain 48px '+width+' / '+scale+'%');
+    const pairs=await lab.locator('.practice-route-actions').evaluateAll(groups=>groups.map(group=>{
+     const g=group.getBoundingClientRect(),controls=[...group.children].map(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {tag:el.tagName,top:r.top,left:r.left,right:r.right,bottom:r.bottom,width:r.width,height:r.height,font:s.fontSize,weight:s.fontWeight,line:s.lineHeight,padding:s.padding,border:s.borderRadius,bg:s.backgroundColor,color:s.color};});
+     const [first,second]=controls;return {controls,gap:getComputedStyle(group).gap,groupWidth:g.width,horizontal:Math.abs(first.top-second.top)<1,within:controls.every(c=>c.left>=g.left-1&&c.right<=g.right+1&&c.left>=0&&c.right<=innerWidth+1),distance:Math.abs(first.top-second.top)<1?second.left-first.right:second.top-first.bottom};
+    }));
+    assert.equal(pairs.length,2);
+    for(const pair of pairs){
+     const [button,link]=pair.controls;
+     assert.equal(button.tag,'BUTTON');assert.equal(link.tag,'A');
+     assert.ok(pair.within&&pair.distance>=15,'Route separation and containment '+width+' / '+scale+'%');
+     assert.ok(button.height>=48&&link.height>=48&&Math.abs(button.height-link.height)<1&&Math.abs(button.width-link.width)<1,'Equal route action geometry');
+     assert.deepEqual([button.font,button.weight,button.line,button.padding,button.border],[link.font,link.weight,link.line,link.padding,link.border],'Matched typography, padding and corners');
+     assert.equal(button.font,18*scale/100+'px','Reading preference scales both routes');
+     assert.notEqual(button.bg,link.bg,'Primary and secondary retain visual hierarchy');
+     if(width<=390)assert.equal(pair.horizontal,false,'Narrow route pair stacks');
+    }
+    routeMeasures.push({width,scale,pairs:pairs.map(({controls,distance,horizontal})=>({width:controls[0].width,height:controls[0].height,gap:distance,font:controls[0].font,horizontal}))});
+   }
   }
+  await page.evaluate(()=>{document.documentElement.style.fontSize='';document.documentElement.style.removeProperty('--pixie-font-size');});
+  if(process.env.PIXIE_EVIDENCE_DIR){await fs.mkdir(process.env.PIXIE_EVIDENCE_DIR,{recursive:true});await page.setViewportSize({width:1363,height:900});await lab.locator('.practice-creator-handoff').screenshot({path:path.join(process.env.PIXIE_EVIDENCE_DIR,'creator-handoff-1363.png')});await lab.locator('.device-practice-intro').screenshot({path:path.join(process.env.PIXIE_EVIDENCE_DIR,'device-entrance-1363.png')});await fs.writeFile(path.join(process.env.PIXIE_EVIDENCE_DIR,'practice-actions-layout.json'),JSON.stringify(routeMeasures,null,2));}
+  console.log('PASS: both route pairs share matched targets, styling and 16px spacing at 12 width/text configurations.');
   await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await lab.locator('.practice-dial-press').evaluate(el=>getComputedStyle(el).animationName),'none');
   await lab.getByRole('button',{name:'Clear practice / start again'}).click();assert.equal(await lab.getByLabel('Local annotation (fictional only, 240 characters)').inputValue(),'');
   await lab.getByRole('button',{name:/Press.*Review/}).click();await lab.getByRole('button',{name:'Approve simulated share'}).click();
