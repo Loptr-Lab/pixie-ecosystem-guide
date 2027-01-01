@@ -171,3 +171,8 @@ assert.match(crossoverLinks[0], /PHUCK-CHARACTER-SHEET\.md$/);
 assert.match(crossover, /Loptr Lab house spot · Crossover concept/);
 assert.match(crossover, /alt="[^"]*How’d you get in here\?/);
 assert.ok(readFileSync(new URL('../assets/pixie-phuck-howd-you-get-in-here.webp', import.meta.url)).subarray(8,12).toString()==='WEBP');
+
+// The dated release-status note distinguishes reviewed source from the live runtime.
+assert.ok(html.includes('id="companion-release-status"') && html.includes("existing Companion remains available while we verify a secure backup"));
+assert.ok(html.includes("https://github.com/Loptr-Lab/pixie-ecosystem-guide/pull/41"));
+if (existsSync(outputRoot)) assert.ok(readFileSync(new URL("index.html", outputRoot), "utf8").includes('id="companion-release-status"'));
